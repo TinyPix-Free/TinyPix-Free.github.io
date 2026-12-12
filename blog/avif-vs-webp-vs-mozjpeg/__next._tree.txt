@@ -1,7 +1,7 @@
-:HL["/_next/static/chunks/278r88swunzxm.css","style"]
+:HL["/_next/static/chunks/2jh22az-l3l1l.css","style"]
 :HL["/_next/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/icons/icon.svg","image"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"avif-vs-webp-vs-mozjpeg","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"blog","h":64,"c":"$Q2"}]]
-0:{"b":"_EDPYiIYHwdi3aufaFh17","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"DtEcUQn_n4X5PB0Bz_yDZ","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
