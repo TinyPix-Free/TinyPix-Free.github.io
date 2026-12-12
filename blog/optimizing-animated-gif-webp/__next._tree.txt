@@ -4,4 +4,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"optimizing-animated-gif-webp","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"blog","h":64,"c":"$Q2"}]]
-0:{"b":"D1vQZoOU7bBxU4Pc4_zH7","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"ksjVx9EfsZ4uTipNcAmBx","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
