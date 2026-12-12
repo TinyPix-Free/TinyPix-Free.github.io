@@ -54,8 +54,8 @@ npx serve out
 2. In **Settings → Pages**, set **Source** to **GitHub Actions**.
 3. In **Settings → Secrets and variables → Actions → Variables**, optionally set:
    - `NEXT_PUBLIC_BRAND_NAME` (e.g. `CrispByte`)
-   - `NEXT_PUBLIC_DOMAIN` (e.g. `crispbyte.com`)
-   - `NEXT_PUBLIC_SITE_URL` (e.g. `https://crispbyte.com`)
+   - `NEXT_PUBLIC_DOMAIN` (e.g. `tinypng-free.github.io`)
+   - `NEXT_PUBLIC_SITE_URL` (e.g. `https://tinypng-free.github.io`)
    - `NEXT_PUBLIC_CONTACT_EMAIL`
    - `NEXT_PUBLIC_ADSENSE_PUB_ID` (e.g. `ca-pub-xxxxxxxxxxxxxxxx`)
    - `NEXT_PUBLIC_ADSENSE_SLOT_BOTTOM`

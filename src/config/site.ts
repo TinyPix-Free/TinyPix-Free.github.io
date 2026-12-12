@@ -1,7 +1,9 @@
 export const siteConfig = {
   brandName: process.env.NEXT_PUBLIC_BRAND_NAME || "CrispByte",
-  domain: process.env.NEXT_PUBLIC_DOMAIN || "crispbyte.com",
-  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "https://crispbyte.com").replace(/\/$/, ""),
+  domain: process.env.NEXT_PUBLIC_DOMAIN || "tinypng-free.github.io",
+  siteUrl: (
+    process.env.NEXT_PUBLIC_SITE_URL || "https://tinypng-free.github.io"
+  ).replace(/\/$/, ""),
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@crispbyte.com",
   tagline: "Private, zero-upload WebAssembly image compression",
   description:
