@@ -99,8 +99,14 @@ export default function RootLayout({
               'analytics_storage': 'denied',
               'wait_for_update': 500
             });
+            gtag('js', new Date());
           `}
         </Script>
+        <Script
+          id="google-tag-manager"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-NWWNR5JT"
+          strategy="afterInteractive"
+        />
         <ConsentManager />
         <Header />
         <main className="mx-auto max-w-6xl px-4 pt-6 sm:px-6 sm:pt-8">
