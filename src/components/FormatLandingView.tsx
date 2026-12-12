@@ -38,7 +38,7 @@ export default function FormatLandingView({
       {/* Above-the-fold Hero + Tool */}
       <div className="mb-6">
         <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-slate-400">
-          <Link href="/" className="hover:text-white">
+          <Link href="/" prefetch={false} className="hover:text-white">
             Home
           </Link>
           <span>/</span>
@@ -152,6 +152,7 @@ export default function FormatLandingView({
             <Link
               key={rel.slug}
               href={rel.path}
+              prefetch={false}
               className="group flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/50 p-4 transition hover:border-emerald-500/40 hover:bg-slate-900"
             >
               <div>

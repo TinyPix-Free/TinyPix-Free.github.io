@@ -330,16 +330,27 @@ async function main() {
     // B. Generate real sample files inside Chrome (for JPEG/WebP/AVIF encoding) + Node
     await page.goto(url, { waitUntil: "networkidle" });
 
-    // Generate PNG (480x360 with alpha) & APNG (160x160 4 frames) & TIFF & BMP & GIF & SVG in Node
+    // Generate rich PNG (480x360 with alpha) & APNG (220x220 4 frames with rich detail)
     const pngRgba = makeGradientRgba(480, 360, 0, true);
     const pngBytes = Buffer.from(UPNG.encode([pngRgba.buffer], 480, 360, 0));
     fs.writeFileSync(path.join(SCRATCH_DIR, "sample.png"), pngBytes);
 
-    const apngFrames = [0, 1, 2, 3].map(
-      (i) => makeGradientRgba(160, 160, i, true).buffer
-    );
+    const apngFrames = [0, 1, 2, 3].map((idx) => {
+      const buf = new Uint8Array(220 * 220 * 4);
+      for (let y = 0; y < 220; y++) {
+        for (let x = 0; x < 220; x++) {
+          const i = (y * 220 + x) * 4;
+          const n = ((x * 37 + y * 91 + idx * 53) ^ (x * y)) & 31;
+          buf[i] = Math.min(255, Math.round((x / 220) * 200) + n);
+          buf[i + 1] = Math.min(255, Math.round((y / 220) * 200) + ((n * 3) & 31));
+          buf[i + 2] = Math.min(255, 180 - Math.round((x / 220) * 120) + n);
+          buf[i + 3] = Math.max(80, Math.round((y / 220) * 255));
+        }
+      }
+      return buf.buffer;
+    });
     const apngBytes = Buffer.from(
-      UPNG.encode(apngFrames, 160, 160, 0, [100, 100, 100, 100])
+      UPNG.encode(apngFrames, 220, 220, 0, [100, 100, 100, 100])
     );
     fs.writeFileSync(path.join(SCRATCH_DIR, "sample-apng.png"), apngBytes);
 
@@ -584,6 +595,44 @@ async function main() {
       return reg ? "registered" : "not-registered";
     });
     console.log(`Service Worker status: ${swStatus}`);
+
+    // D. Test AVIF conversion & re-compression on /compress-avif
+    await page.goto(`${url}/compress-avif`, { waitUntil: "networkidle" });
+    await page.locator('input[type="file"]').first().setInputFiles([
+      path.join(SCRATCH_DIR, "sample.png"),
+    ]);
+    await page.waitForFunction(
+      () => {
+        const items = document.querySelectorAll("section ul > li");
+        if (items.length < 1) return false;
+        return !document.body.innerText.includes("processing…") && !document.body.innerText.includes("Waiting");
+      },
+      null,
+      { timeout: 60_000 }
+    );
+    const avifRow = await page.locator("section ul > li").first().innerText();
+    console.log("AVIF conversion test:", avifRow.replace(/\s+/g, " ").trim());
+
+    // Download the generated AVIF and test re-compressing it as an AVIF input on /
+    const avifDlPromise = page.waitForEvent("download", { timeout: 10000 });
+    await page.locator('section ul > li button:has-text("Download")').first().click();
+    const avifDl = await avifDlPromise;
+    const avifSamplePath = path.join(SCRATCH_DIR, "sample.avif");
+    await avifDl.saveAs(avifSamplePath);
+
+    await page.goto(url, { waitUntil: "networkidle" });
+    await page.locator('input[type="file"]').first().setInputFiles([avifSamplePath]);
+    await page.waitForFunction(
+      () => {
+        const items = document.querySelectorAll("section ul > li");
+        if (items.length < 1) return false;
+        return !document.body.innerText.includes("processing…") && !document.body.innerText.includes("Waiting");
+      },
+      null,
+      { timeout: 60_000 }
+    );
+    const avifRecompRow = await page.locator("section ul > li").first().innerText();
+    console.log("AVIF re-compression test:", avifRecompRow.replace(/\s+/g, " ").trim());
 
     if (errors.length > 0) {
       throw new Error(`Console/Page errors observed:\n${errors.join("\n")}`);

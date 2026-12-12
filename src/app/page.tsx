@@ -116,6 +116,7 @@ export default function HomePage() {
             <Link
               key={page.slug}
               href={page.path}
+              prefetch={false}
               className="group flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/50 p-4 transition hover:border-emerald-500/40 hover:bg-slate-900"
             >
               <div>
@@ -153,6 +154,7 @@ export default function HomePage() {
           </h2>
           <Link
             href="/blog"
+            prefetch={false}
             className="text-xs font-medium text-emerald-400 hover:text-emerald-300"
           >
             View all posts →
@@ -163,6 +165,7 @@ export default function HomePage() {
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
+              prefetch={false}
               className="group rounded-2xl border border-slate-800 bg-slate-900/50 p-5 transition hover:border-slate-700 hover:bg-slate-900"
             >
               <p className="text-xs text-slate-500">

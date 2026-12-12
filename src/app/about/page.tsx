@@ -59,12 +59,14 @@ export default function AboutPage() {
       <div className="flex flex-wrap gap-3">
         <Link
           href="/"
+          prefetch={false}
           className="rounded-xl bg-emerald-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-emerald-400"
         >
           Start Compressing
         </Link>
         <Link
           href="/contact"
+          prefetch={false}
           className="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-medium text-slate-200 hover:bg-slate-800"
         >
           Contact Us

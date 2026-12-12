@@ -11,6 +11,7 @@ export default function Footer() {
           <div>
             <Link
               href="/"
+              prefetch={false}
               className="flex items-center gap-2 text-base font-bold text-white"
             >
               <img
@@ -38,22 +39,22 @@ export default function Footer() {
             </h3>
             <ul className="mt-3 space-y-2 text-xs text-slate-400">
               <li>
-                <Link href="/compress-png" className="hover:text-white">
+                <Link prefetch={false} href="/compress-png" className="hover:text-white">
                   Compress PNG &amp; APNG
                 </Link>
               </li>
               <li>
-                <Link href="/compress-jpeg" className="hover:text-white">
+                <Link prefetch={false} href="/compress-jpeg" className="hover:text-white">
                   Compress JPEG (MozJPEG)
                 </Link>
               </li>
               <li>
-                <Link href="/compress-webp" className="hover:text-white">
+                <Link prefetch={false} href="/compress-webp" className="hover:text-white">
                   Compress WebP
                 </Link>
               </li>
               <li>
-                <Link href="/compress-avif" className="hover:text-white">
+                <Link prefetch={false} href="/compress-avif" className="hover:text-white">
                   Compress AVIF
                 </Link>
               </li>
@@ -66,22 +67,22 @@ export default function Footer() {
             </h3>
             <ul className="mt-3 space-y-2 text-xs text-slate-400">
               <li>
-                <Link href="/compress-gif" className="hover:text-white">
+                <Link prefetch={false} href="/compress-gif" className="hover:text-white">
                   Compress Animated GIF
                 </Link>
               </li>
               <li>
-                <Link href="/compress-svg" className="hover:text-white">
+                <Link prefetch={false} href="/compress-svg" className="hover:text-white">
                   Optimize SVG (SVGO)
                 </Link>
               </li>
               <li>
-                <Link href="/heic-to-jpg" className="hover:text-white">
+                <Link prefetch={false} href="/heic-to-jpg" className="hover:text-white">
                   HEIC / TIFF / BMP to JPG
                 </Link>
               </li>
               <li>
-                <Link href="/blog" className="hover:text-white">
+                <Link prefetch={false} href="/blog" className="hover:text-white">
                   Engineering Blog
                 </Link>
               </li>
@@ -95,7 +96,7 @@ export default function Footer() {
             <ul className="mt-3 space-y-2 text-xs text-slate-400">
               {siteConfig.legalLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="hover:text-white">
+                  <Link prefetch={false} href={link.href} className="hover:text-white">
                     {link.label}
                   </Link>
                 </li>

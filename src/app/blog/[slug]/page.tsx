@@ -147,11 +147,11 @@ export default async function BlogPostPage({
       />
 
       <div className="mb-4 flex items-center gap-2 text-xs text-slate-400">
-        <Link href="/" className="hover:text-white">
+        <Link href="/" prefetch={false} className="hover:text-white">
           Home
         </Link>
         <span>/</span>
-        <Link href="/blog" className="hover:text-white">
+        <Link href="/blog" prefetch={false} className="hover:text-white">
           Blog
         </Link>
       </div>
@@ -189,6 +189,7 @@ export default async function BlogPostPage({
         </p>
         <Link
           href="/"
+          prefetch={false}
           className="mt-4 inline-flex items-center rounded-xl bg-emerald-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-emerald-400"
         >
           Open Compressor →
