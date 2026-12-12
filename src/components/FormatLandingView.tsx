@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, HelpCircle, Lock } from "lucide-react";
-import AdSlot from "@/components/AdSlot";
 import CompressorTool from "@/components/CompressorTool";
 import JsonLd, {
   buildBreadcrumbSchema,
@@ -113,14 +112,6 @@ export default function FormatLandingView({
           ))}
         </ul>
       </section>
-
-      {/* Reserved Ad Slot separated from Upload/Download UI */}
-      <div className="my-12">
-        <AdSlot
-          slotId={siteConfig.adsense.slots.bottom}
-          format="leaderboard"
-        />
-      </div>
 
       {/* FAQ Accordion */}
       <section className="mt-12">

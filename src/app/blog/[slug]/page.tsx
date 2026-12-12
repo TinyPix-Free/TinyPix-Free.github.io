@@ -4,7 +4,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ComponentPropsWithoutRef } from "react";
 import * as runtime from "react/jsx-runtime";
-import AdSlot from "@/components/AdSlot";
 import JsonLd, { buildBreadcrumbSchema } from "@/components/JsonLd";
 import { siteConfig } from "@/config/site";
 import { getAllBlogPosts, getBlogPostBySlug } from "@/lib/blog";
@@ -199,13 +198,6 @@ export default async function BlogPostPage({
 
       <div className="mt-6">
         <MDXContent components={mdxComponents} />
-      </div>
-
-      <div className="my-10">
-        <AdSlot
-          slotId={siteConfig.adsense.slots.bottom}
-          format="leaderboard"
-        />
       </div>
 
       <div className="mt-8 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-6">

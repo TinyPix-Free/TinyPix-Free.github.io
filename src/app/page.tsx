@@ -10,7 +10,6 @@ import {
   ShieldCheck,
   Zap,
 } from "lucide-react";
-import AdSlot from "@/components/AdSlot";
 import CompressorTool from "@/components/CompressorTool";
 import JsonLd, {
   buildBreadcrumbSchema,
@@ -187,14 +186,6 @@ export default function HomePage() {
           ))}
         </div>
       </section>
-
-      {/* Reserved AdSense Slot away from upload/download controls */}
-      <div className="my-14">
-        <AdSlot
-          slotId={siteConfig.adsense.slots.bottom}
-          format="leaderboard"
-        />
-      </div>
 
       {/* Home FAQ Section */}
       <section className="mt-12">
