@@ -596,15 +596,26 @@ async function main() {
     });
     console.log(`Service Worker status: ${swStatus}`);
 
-    // Verify Dark / Light theme toggle works & persists
+    // Verify Dark / Light theme toggle works & capture visual screenshots
     const themeToggle = page.locator('button[aria-label*="Switch to"]');
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.evaluate(() => window.scrollTo(0, 0));
     const beforeDark = await page.evaluate(() =>
       document.documentElement.classList.contains("dark")
     );
+    await page.screenshot({
+      path: path.join(SCRATCH_DIR, beforeDark ? "hero-dark.png" : "hero-light.png"),
+      fullPage: false,
+    });
     await themeToggle.click();
+    await page.evaluate(() => window.scrollTo(0, 0));
     const afterDark = await page.evaluate(() =>
       document.documentElement.classList.contains("dark")
     );
+    await page.screenshot({
+      path: path.join(SCRATCH_DIR, afterDark ? "hero-dark.png" : "hero-light.png"),
+      fullPage: false,
+    });
     if (beforeDark === afterDark) {
       throw new Error("Theme toggle did not flip html.dark class");
     }
