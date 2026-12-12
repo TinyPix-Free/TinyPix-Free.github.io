@@ -4,4 +4,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"core-web-vitals-image-compression","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"blog","h":64,"c":"$Q2"}]]
-0:{"b":"_btJ_jhr3524ZhU8BiZNT","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"Gd2cDya6maghXWJoaLjDt","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
