@@ -1,0 +1,42 @@
+---
+title: "How Lossy PNG Quantization Works Without Ruining Transparency"
+description: "An inside look at perceptual RGBA palette quantization, Floyd-Steinberg dithering, and OxiPNG chunk optimization for crisp, lightweight transparent PNGs."
+date: "2026-12-01"
+tags: ["PNG", "ImageQuant", "OxiPNG", "WebAssembly"]
+---
+
+Most PNG files exported from design tools are saved as 24-bit RGB or 32-bit RGBA images—meaning every single pixel stores four full bytes (Red, Green, Blue, Alpha). On UI illustrations, screenshots, and logos with smooth gradients or soft drop shadows, that precision carries enormous redundancy.
+
+## Why Lossless Alone Isn't Enough
+
+Standard lossless optimizers rewrite DEFLATE streams, test PNG filter predictors (`Sub`, `Up`, `Average`, `Paeth`), and strip ancillary chunks like `tEXt`, `zTXt`, and `eXIf`. That typically trims **10–25%** off an unoptimized export.
+
+To reach **60–80% size reductions** while staying compliant with every PNG decoder ever built, you need **palette quantization**.
+
+## Indexed PNGs With Full Alpha (`PLTE` + `tRNS`)
+
+The PNG specification supports an indexed color mode (Color Type 3) where:
+
+1. A `PLTE` chunk stores up to 256 RGB palette entries.
+2. An optional `tRNS` chunk stores an 8-bit alpha value for each palette entry.
+3. Each pixel in `IDAT` becomes a **1-byte index** (`0–255`) instead of 4 raw RGBA bytes.
+
+Because `tRNS` maps an independent alpha level to every palette entry, indexed PNGs support **smooth semi-transparent edges**—not just binary 1-bit cutouts.
+
+## Perceptual Quantization + Dithering
+
+Naively rounding colors to 256 buckets causes harsh banding across gradients and translucent shadows. Libimagequant-style quantizers avoid this in three steps:
+
+- **Perceptual histogram weighting**: Colors that cover large smooth regions or contain subtle alpha gradients receive higher weight in a 4D RGBA color space.
+- **Median-cut / Voronoi refinement**: Clusters are iteratively split and refined until the 256-entry palette minimizes perceptual delta.
+- **Error-diffusion dithering**: Any quantization error at pixel `(x, y)` is distributed to neighboring pixels so gradients look continuous to the human eye.
+
+## Finishing With OxiPNG
+
+Once the RGBA image has been reduced to 256 or fewer unique RGBA tuples, **OxiPNG** takes over inside a single-threaded WebAssembly worker:
+
+- Converts the image to the compact indexed representation (`PLTE` + `tRNS`).
+- Removes unused metadata chunks while preserving sRGB color appearance.
+- Evaluates multiple zlib compression strategies to shave off the final kilobytes.
+
+Want to test this pipeline on your own assets? Try our [PNG Compressor](/compress-png) directly in your browser—or convert flat UI graphics to [WebP](/compress-webp) or [AVIF](/compress-avif) for even smaller payloads.

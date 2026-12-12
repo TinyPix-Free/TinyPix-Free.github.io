@@ -1,0 +1,122 @@
+import Link from "next/link";
+import { Shield } from "lucide-react";
+import { siteConfig } from "@/config/site";
+import { ConsentPreferencesButton } from "./ConsentManager";
+
+export default function Footer() {
+  return (
+    <footer className="mt-16 border-t border-slate-800/80 bg-slate-950/90">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <Link
+              href="/"
+              className="flex items-center gap-2 text-base font-bold text-white"
+            >
+              <img
+                src="/icons/icon.svg"
+                alt=""
+                width={26}
+                height={26}
+                className="h-6 w-6 rounded-md"
+              />
+              <span>{siteConfig.brandName}</span>
+            </Link>
+            <p className="mt-3 text-xs leading-relaxed text-slate-400">
+              Free client-side image compression powered by WebAssembly and Web
+              Workers. Your files never leave your browser.
+            </p>
+            <p className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400">
+              <Shield className="h-3.5 w-3.5" />
+              Zero server uploads · Offline PWA
+            </p>
+          </div>
+
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
+              Compressors
+            </h3>
+            <ul className="mt-3 space-y-2 text-xs text-slate-400">
+              <li>
+                <Link href="/compress-png" className="hover:text-white">
+                  Compress PNG &amp; APNG
+                </Link>
+              </li>
+              <li>
+                <Link href="/compress-jpeg" className="hover:text-white">
+                  Compress JPEG (MozJPEG)
+                </Link>
+              </li>
+              <li>
+                <Link href="/compress-webp" className="hover:text-white">
+                  Compress WebP
+                </Link>
+              </li>
+              <li>
+                <Link href="/compress-avif" className="hover:text-white">
+                  Compress AVIF
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
+              Converters &amp; Vectors
+            </h3>
+            <ul className="mt-3 space-y-2 text-xs text-slate-400">
+              <li>
+                <Link href="/compress-gif" className="hover:text-white">
+                  Compress Animated GIF
+                </Link>
+              </li>
+              <li>
+                <Link href="/compress-svg" className="hover:text-white">
+                  Optimize SVG (SVGO)
+                </Link>
+              </li>
+              <li>
+                <Link href="/heic-to-jpg" className="hover:text-white">
+                  HEIC / TIFF / BMP to JPG
+                </Link>
+              </li>
+              <li>
+                <Link href="/blog" className="hover:text-white">
+                  Engineering Blog
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
+              Company &amp; Legal
+            </h3>
+            <ul className="mt-3 space-y-2 text-xs text-slate-400">
+              {siteConfig.legalLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="hover:text-white">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <ConsentPreferencesButton />
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-slate-800/80 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
+          <p>
+            © {new Date().getFullYear()} {siteConfig.brandName} ({siteConfig.domain}).
+            All processing runs locally on your device.
+          </p>
+          <p>
+            Single-threaded WebAssembly codecs · No accounts · No watermarks
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}

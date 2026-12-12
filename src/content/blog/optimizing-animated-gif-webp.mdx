@@ -1,0 +1,31 @@
+---
+title: "Optimizing Animated GIFs and Animated WebP for Fast Web Delivery"
+description: "How Gifsicle frame optimization and animated WebP muxing shrink looping UI demos and animations without dropping frames or timing delays."
+date: "2026-12-07"
+tags: ["GIF", "WebP", "APNG", "Animation"]
+---
+
+Short looping clips—documentation walkthroughs, product micro-interactions, and changelogs—often balloon to several megabytes when exported straight from screen recorders as unoptimized GIFs.
+
+## Why Raw GIF Exports Are So Large
+
+GIF uses 256-color palettes and lossless LZW compression. Screen capture tools frequently re-encode the entire canvas on every frame using a fresh global or local palette, ignoring the fact that 90% of pixels didn't change between frames.
+
+## How Gifsicle Shrinks Animated GIFs
+
+Running **Gifsicle** (`-O3` + controlled `--lossy`) inside a WebAssembly worker optimizes animations without breaking frame timings or loop counts:
+
+- **Inter-frame transparency**: Only the bounding box of pixels that changed from the previous frame is stored, marking unchanged pixels as transparent.
+- **Lossy LZW tuning**: Slight color-difference tolerance allows LZW to match longer repeating pixel runs, often cutting animated GIF size by **35–65%**.
+- **Comment & extension cleanup**: Strips redundant application comments while preserving disposal methods and millisecond delays.
+
+You can test Gifsicle WASM immediately on our [GIF Compressor](/compress-gif).
+
+## Animated WebP & APNG Alternatives
+
+When you aren't constrained by email clients that only render GIF:
+
+- **Animated WebP** supports 24-bit color + 8-bit alpha per frame and typically beats GIF by **50–80%** in file size.
+- **APNG** preserves full RGBA quality for crisp UI animations where palette quantization would introduce noise.
+
+Both formats work right inside your browser—with a built-in safety check that skips re-encoding with a clear message if an animation cannot be reduced cleanly without losing frames.

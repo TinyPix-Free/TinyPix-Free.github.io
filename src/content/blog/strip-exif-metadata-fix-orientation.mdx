@@ -1,0 +1,31 @@
+---
+title: "How to Strip EXIF Metadata Safely Without Breaking Photo Orientation"
+description: "Why naive metadata stripping rotates portrait smartphone photos sideways—and how baking EXIF orientation tags before encoding solves it cleanly."
+date: "2026-12-05"
+tags: ["EXIF", "Privacy", "JPEG", "HEIC"]
+---
+
+Every photo captured on a modern smartphone carries an **EXIF** block containing camera sensor details, shutter speed, timestamps, and often **exact GPS latitude and longitude**. Stripping EXIF metadata protects user privacy and removes kilobytes of overhead—but doing it carelessly breaks portrait photos.
+
+## The Hidden Orientation Trap
+
+Cameras rarely rotate raw sensor pixels in hardware when you hold a phone vertically. Instead, they write the sensor buffer in landscape order and store a number from `1` to `8` in the EXIF `Orientation` tag:
+
+- `1`: Normal (0°)
+- `3`: Rotated 180°
+- `6`: Rotated 90° clockwise (standard portrait orientation on most phones)
+- `8`: Rotated 270° clockwise
+- `2, 4, 5, 7`: Mirrored / transposed variants
+
+If a compressor strips the `APP1` EXIF segment without transforming the pixels first, browsers assume Orientation `1`—and your vertical portrait flips onto its side.
+
+## Baking Orientation Into Pixels Before Encoding
+
+To strip metadata safely in the browser:
+
+1. **Parse orientation early**: Read the EXIF orientation tag (`1–8`) before handing pixels to any encoder.
+2. **Preserve color appearance**: Decode through the browser's color-managed pipeline (`colorSpaceConversion: 'default'`) so wide-gamut Display P3 photos map cleanly to sRGB before ICC profiles are removed.
+3. **Transform the pixel grid**: Rotate or flip the RGBA buffer into canonical top-left orientation.
+4. **Encode clean bytes**: Write fresh MozJPEG, WebP, or AVIF streams with zero EXIF, XMP, or IPTC segments.
+
+Whether you are shrinking camera JPEGs on [Compress JPEG](/compress-jpeg) or converting iPhone photos with [HEIC to JPG](/heic-to-jpg), baking orientation first guarantees upright, privacy-clean results every time.

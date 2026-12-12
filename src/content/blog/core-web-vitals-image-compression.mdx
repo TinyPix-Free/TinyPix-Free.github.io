@@ -1,0 +1,28 @@
+---
+title: "Core Web Vitals & Image Compression: Improving LCP Without Visual Loss"
+description: "How proper image sizing, responsive formats, and client-side pre-compression boost Largest Contentful Paint (LCP) and prevent Cumulative Layout Shift (CLS)."
+date: "2026-12-09"
+tags: ["Core Web Vitals", "LCP", "SEO", "Web Performance"]
+---
+
+On content and e-commerce pages, the **Largest Contentful Paint (LCP)** element is almost always a hero photograph, product thumbnail, or above-the-fold illustration. Uncompressed assets stall LCP and burn mobile bandwidth.
+
+## Three Levers That Actually Move LCP
+
+### 1. Right-Size Pixel Dimensions
+
+Serving a `4000×3000` camera export inside an `800px` container wastes 25× more pixels than the screen can display. Using the optional **Max Width / Max Height** resize step during compression downsamples pixels cleanly with a Lanczos3 filter before encoding.
+
+### 2. Modern Codec Compression
+
+- Convert heavy hero PNGs into [WebP](/compress-webp) or [AVIF](/compress-avif).
+- Keep crisp transparent UI screenshots small with quantized [PNG](/compress-png).
+- Minify inline icons and logos with [SVG optimization](/compress-svg) so they render instantaneously with zero extra network round-trips.
+
+### 3. Eliminate Cumulative Layout Shift (CLS)
+
+Always pair compressed images with explicit `width` and `height` attributes (or CSS `aspect-ratio`) so the browser reserves exact vertical space before pixels decode.
+
+## Ship Lighter Assets From the Start
+
+Optimizing assets locally before committing them to your repository or uploading to a CMS keeps build pipelines fast and guarantees your visitors never pay a bandwidth tax.

@@ -1,0 +1,24 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# Next.js
+/.next/
+/out/
+
+# Testing
+/test-results/
+/playwright-report/
+/blob-report/
+
+# Env
+.env
+.env*.local
+
+# Misc
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+public/wasm/*.wasm
+src/lib/vendor/
