@@ -1,4 +1,4 @@
-# tinypng-free — Browser-Native WebAssembly Image Compressor
+# TinyPix Free — Browser-Native WebAssembly Image Compressor
 
 A production-ready, static-exported Next.js image compressor and converter that processes everything locally in single-threaded WebAssembly Web Workers—with zero uploads, no `SharedArrayBuffer` or COOP/COEP headers required, offline PWA support, dedicated SEO landing pages, an MDX engineering blog, and zero-CLS Google AdSense + Consent Mode v2 integration.
 
@@ -63,7 +63,7 @@ This builds `./out` (`output: 'export'`), adds `.nojekyll` (so `_next/` static a
 1. Push this repository to GitHub (`main` branch).
 2. In **Settings → Pages**, set **Source** to **Deploy from a branch**, select **`gh-pages`** / **`/ (root)`**, and save. *(Note: On GitHub Free plans, the repository must be **Public** for Pages to publish.)*
 3. In **Settings → Secrets and variables → Actions → Variables**, optionally set:
-   - `NEXT_PUBLIC_BRAND_NAME` (e.g. `tinypng-free`)
+   - `NEXT_PUBLIC_BRAND_NAME` (e.g. `TinyPix Free`)
    - `NEXT_PUBLIC_DOMAIN` (e.g. `tinypix-free.github.io`)
    - `NEXT_PUBLIC_SITE_URL` (e.g. `https://tinypix-free.github.io`)
    - `NEXT_PUBLIC_CONTACT_EMAIL`

@@ -3,8 +3,8 @@
 import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 
-const THEME_KEY = "tinypng_free_theme";
-const THEME_EVENT = "tinypng-free-theme-change";
+const THEME_KEY = "tinypix_free_theme";
+const THEME_EVENT = "tinypix-free-theme-change";
 
 function subscribeTheme(callback: () => void) {
   window.addEventListener("storage", callback);

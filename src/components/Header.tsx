@@ -22,13 +22,13 @@ export default function Header() {
         >
           <img
             src="/icons/icon.svg"
-            alt="Tinypng Free logo"
+            alt="TinyPix Free logo"
             width={34}
             height={34}
             className="h-8 w-8 rounded-xl shadow-sm transition-transform duration-150 group-hover:scale-105"
           />
           <span className="text-[17px] font-extrabold tracking-tight">
-            <span className="text-slate-900 dark:text-white">Tinypng</span>{" "}
+            <span className="text-slate-900 dark:text-white">TinyPix</span>{" "}
             <span className="bg-gradient-to-r from-emerald-500 to-sky-500 bg-clip-text text-transparent">
               Free
             </span>

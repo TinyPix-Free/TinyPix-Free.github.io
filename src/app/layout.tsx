@@ -26,13 +26,14 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: `${siteConfig.brandName} — TinyPNG Free Online Image Compressor (No Limits)`,
+    default: `${siteConfig.brandName} — Free Online Image Compressor (No Limits)`,
     template: `%s | ${siteConfig.brandName}`,
   },
   description: siteConfig.description,
   keywords: [
+    "tinypix free",
+    "tinypix-free",
     "tinypng free",
-    "tinypng-free",
     "free png compressor",
     "compress png online free",
     "compress jpeg free",
@@ -90,7 +91,7 @@ export default function RootLayout({
         <Script id="theme-init" strategy="beforeInteractive">
           {`
             try {
-              var saved = localStorage.getItem('tinypng_free_theme');
+              var saved = localStorage.getItem('tinypix_free_theme');
               var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
               var isDark = saved ? saved === 'dark' : prefersDark;
               document.documentElement.classList.toggle('dark', isDark);

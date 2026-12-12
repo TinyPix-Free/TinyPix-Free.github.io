@@ -16,13 +16,13 @@ export default function Footer() {
             >
               <img
                 src="/icons/icon.svg"
-                alt="Tinypng Free logo"
+                alt="TinyPix Free logo"
                 width={30}
                 height={30}
                 className="h-7 w-7 rounded-lg"
               />
               <span className="font-extrabold tracking-tight">
-                <span className="text-slate-900 dark:text-white">Tinypng</span>{" "}
+                <span className="text-slate-900 dark:text-white">TinyPix</span>{" "}
                 <span className="bg-gradient-to-r from-emerald-500 to-sky-500 bg-clip-text text-transparent">
                   Free
                 </span>
@@ -115,7 +115,7 @@ export default function Footer() {
 
         <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-slate-200 pt-6 text-xs text-slate-500 dark:border-slate-800/80 sm:flex-row sm:items-center">
           <p>
-            © {new Date().getFullYear()} Tinypng-free. Free online image
+            © {new Date().getFullYear()} TinyPix Free. Free online image
             compression.
           </p>
           <p>

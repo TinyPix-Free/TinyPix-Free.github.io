@@ -285,7 +285,7 @@ export default function CompressorTool({
       const url = URL.createObjectURL(zipBlob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `tinypng-free-compressed-${Date.now()}.zip`;
+      a.download = `tinypix-free-compressed-${Date.now()}.zip`;
       document.body.appendChild(a);
       a.click();
       a.remove();

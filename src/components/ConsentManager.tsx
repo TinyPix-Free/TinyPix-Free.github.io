@@ -16,8 +16,8 @@ declare global {
   }
 }
 
-const CONSENT_STORAGE_KEY = "tinypng_free_consent_v1";
-const CONSENT_EVENT = "tinypng-free-consent-change";
+const CONSENT_STORAGE_KEY = "tinypix_free_consent_v1";
+const CONSENT_EVENT = "tinypix-free-consent-change";
 
 function subscribeConsent(callback: () => void) {
   window.addEventListener("storage", callback);

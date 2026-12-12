@@ -22,9 +22,9 @@ import { siteConfig } from "@/config/site";
 import { getAllBlogPosts } from "@/lib/blog";
 
 export const metadata: Metadata = {
-  title: "Tinypng Free — Free Online PNG, JPEG, WebP & AVIF Image Compressor",
+  title: "TinyPix Free — Free Online PNG, JPEG, WebP & AVIF Image Compressor",
   description:
-    "Looking for a tinypng free alternative with no batch or size limits? Compress PNG, JPEG, WebP, AVIF, GIF, SVG, and convert HEIC to JPG in your browser.",
+    "TinyPix Free is an unlimited free online image compressor for PNG, JPEG, WebP, AVIF, GIF, SVG, and HEIC to JPG with no batch or size limits.",
   alternates: {
     canonical: "/",
   },
@@ -32,12 +32,12 @@ export const metadata: Metadata = {
 
 const homeFaqs = [
   {
-    question: "Is Tinypng Free really free with no file limits?",
+    question: "Is TinyPix Free really free with no file limits?",
     answer:
-      "Yes. Tinypng Free has no file count cap, no 5 MB size restriction, no signup, and no watermarks. You can drop single images or entire project folders.",
+      "Yes. TinyPix Free has no file count cap, no 5 MB size restriction, no signup, and no watermarks. You can drop single images or entire project folders.",
   },
   {
-    question: "What image formats does Tinypng Free support?",
+    question: "What image formats does TinyPix Free support?",
     answer:
       "It compresses PNG, APNG, JPG/JPEG, WebP (static and animated), AVIF, animated GIF, and SVG vectors, and converts HEIC, TIFF, and BMP into JPEG, PNG, or WebP.",
   },
@@ -47,7 +47,7 @@ const homeFaqs = [
       "Yes. Perceptual RGBA palette quantization paired with OxiPNG preserves full alpha transparency while cutting file sizes substantially.",
   },
   {
-    question: "Can I use Tinypng Free offline?",
+    question: "Can I use TinyPix Free offline?",
     answer:
       "Yes. Once installed as a Progressive Web App (PWA) or cached after first visit, compression keeps working offline directly in your browser.",
   },
@@ -62,12 +62,12 @@ export default function HomePage() {
         data={[
           buildWebSiteSchema({
             name: siteConfig.brandName,
-            alternateNames: ["tinypng free", "Tinypng Free", "tinypng-free"],
+            alternateNames: ["TinyPix Free", "tinypix-free", "tinypix free", "tinypng free"],
             url: siteConfig.siteUrl,
             description: siteConfig.description,
           }),
           buildWebAppSchema({
-            name: `${siteConfig.brandName} — TinyPNG Free Alternative`,
+            name: `${siteConfig.brandName} — Online Image Compressor`,
             url: siteConfig.siteUrl,
             description: siteConfig.description,
           }),
@@ -88,11 +88,12 @@ export default function HomePage() {
             Shrink Images Without Losing Quality
           </h1>
           <p className="mt-3 text-base text-slate-600 dark:text-slate-300 sm:text-lg">
-            A free, unlimited{" "}
+            Compress PNG, JPEG, WebP, AVIF, GIF, SVG, and HEIC images online
+            with{" "}
             <strong className="font-semibold text-slate-900 dark:text-white">
-              tinypng free
+              TinyPix Free
             </strong>{" "}
-            compressor for PNG, JPEG, WebP, AVIF, GIF, SVG, and HEIC.
+            — fast, unlimited, and free.
           </p>
         </div>
 
@@ -102,7 +103,7 @@ export default function HomePage() {
       {/* Feature Pillars */}
       <section className="mt-14">
         <h2 className="text-xl font-bold text-slate-900 dark:text-white sm:text-2xl">
-          Why Use Tinypng Free
+          Why Use TinyPix Free
         </h2>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
