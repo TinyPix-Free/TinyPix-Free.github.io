@@ -12,16 +12,21 @@ export default function Footer() {
             <Link
               href="/"
               prefetch={false}
-              className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white"
+              className="flex items-center gap-2.5 text-base font-bold text-slate-900 dark:text-white"
             >
               <img
                 src="/icons/icon.svg"
-                alt=""
-                width={26}
-                height={26}
-                className="h-6 w-6 rounded-md"
+                alt="Tinypng Free logo"
+                width={30}
+                height={30}
+                className="h-7 w-7 rounded-lg"
               />
-              <span>{siteConfig.brandName}</span>
+              <span className="font-extrabold tracking-tight">
+                <span className="text-slate-900 dark:text-white">Tinypng</span>{" "}
+                <span className="bg-gradient-to-r from-emerald-500 to-sky-500 bg-clip-text text-transparent">
+                  Free
+                </span>
+              </span>
             </Link>
             <p className="mt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
               Free online image compression and format conversion powered by

@@ -18,16 +18,21 @@ export default function Header() {
         <Link
           href="/"
           prefetch={false}
-          className="flex items-center gap-2.5 rounded-lg text-base font-bold tracking-tight text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-white"
+          className="group flex items-center gap-2.5 rounded-lg text-base font-bold tracking-tight text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-white"
         >
           <img
             src="/icons/icon.svg"
-            alt=""
-            width={30}
-            height={30}
-            className="h-7 w-7 rounded-lg"
+            alt="Tinypng Free logo"
+            width={34}
+            height={34}
+            className="h-8 w-8 rounded-xl shadow-sm transition-transform duration-150 group-hover:scale-105"
           />
-          <span>{siteConfig.brandName}</span>
+          <span className="text-[17px] font-extrabold tracking-tight">
+            <span className="text-slate-900 dark:text-white">Tinypng</span>{" "}
+            <span className="bg-gradient-to-r from-emerald-500 to-sky-500 bg-clip-text text-transparent">
+              Free
+            </span>
+          </span>
         </Link>
 
         <nav
