@@ -9,14 +9,16 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="mx-auto max-w-3xl space-y-6 text-sm leading-7 text-slate-300 sm:text-base">
-      <h1 className="text-3xl font-bold text-white sm:text-4xl">
+    <div className="mx-auto max-w-3xl space-y-6 text-sm leading-7 text-slate-700 dark:text-slate-300 sm:text-base">
+      <h1 className="text-3xl font-bold text-slate-900 dark:text-white sm:text-4xl">
         Privacy Policy
       </h1>
-      <p className="text-xs text-slate-400">Last updated: December 12, 2026</p>
+      <p className="text-xs text-slate-500 dark:text-slate-400">
+        Last updated: December 12, 2026
+      </p>
 
       <section className="space-y-2">
-        <h2 className="text-xl font-semibold text-white">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
           1. Zero Image Uploads
         </h2>
         <p>
@@ -28,7 +30,7 @@ export default function PrivacyPolicyPage() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-xl font-semibold text-white">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
           2. Metadata Removal
         </h2>
         <p>
@@ -40,7 +42,7 @@ export default function PrivacyPolicyPage() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-xl font-semibold text-white">
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
           3. Cookies, Local Storage &amp; Advertising
         </h2>
         <p>
@@ -58,7 +60,7 @@ export default function PrivacyPolicyPage() {
             href="https://adssettings.google.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-emerald-400 underline"
+            className="text-emerald-600 underline dark:text-emerald-400"
           >
             Google Ad Settings
           </a>
@@ -67,12 +69,14 @@ export default function PrivacyPolicyPage() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-xl font-semibold text-white">4. Contact</h2>
+        <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
+          4. Contact
+        </h2>
         <p>
           For privacy questions, contact{" "}
           <a
             href={`mailto:${siteConfig.contactEmail}`}
-            className="text-emerald-400 underline"
+            className="text-emerald-600 underline dark:text-emerald-400"
           >
             {siteConfig.contactEmail}
           </a>

@@ -1,5 +1,5 @@
 {
-  "name": "crispbyte",
+  "name": "tinypng-free",
   "version": "1.0.0",
   "private": true,
   "description": "Free, privacy-first browser-native image compressor powered by single-threaded WebAssembly codecs.",

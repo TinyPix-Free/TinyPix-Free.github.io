@@ -46,26 +46,26 @@ export default function ComparisonSlider({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label={`Before and after comparison for ${fileName}`}
       onClick={onClose}
     >
       <div
-        className="relative flex w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-slate-700/70 bg-slate-900 shadow-2xl"
+        className="relative flex w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700/70 dark:bg-slate-900"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 px-5 py-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-3.5 dark:border-slate-800">
           <div className="min-w-0">
-            <h2 className="truncate text-sm font-semibold text-slate-100">
+            <h2 className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
               {fileName}
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-600 dark:text-slate-400">
               {width && height ? `${width} × ${height}px · ` : ""}
               Original {formatBytes(originalSize)} → Compressed{" "}
-              <span className="font-medium text-emerald-400">
+              <span className="font-medium text-emerald-600 dark:text-emerald-400">
                 {formatBytes(compressedSize)}
               </span>{" "}
               ({formatSavingsPercent(originalSize, compressedSize)} smaller)
@@ -74,7 +74,7 @@ export default function ComparisonSlider({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+            className="rounded-lg p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
             aria-label="Close comparison"
           >
             <X className="h-5 w-5" />
@@ -84,7 +84,7 @@ export default function ComparisonSlider({
         {/* Comparison Viewport */}
         <div
           ref={containerRef}
-          className="checkerboard-bg relative mx-auto my-4 h-[58vh] max-h-[540px] w-full max-w-3xl select-none overflow-hidden rounded-xl border border-slate-800 touch-none"
+          className="checkerboard-bg relative mx-auto my-4 h-[58vh] max-h-[540px] w-full max-w-3xl select-none overflow-hidden rounded-xl border border-slate-200 touch-none dark:border-slate-800"
           onPointerDown={(e) => {
             draggingRef.current = true;
             e.currentTarget.setPointerCapture(e.pointerId);
@@ -122,26 +122,26 @@ export default function ComparisonSlider({
           </div>
 
           {/* Labels */}
-          <span className="pointer-events-none absolute left-3 top-3 rounded-md bg-slate-950/80 px-2.5 py-1 text-xs font-medium text-slate-200 ring-1 ring-white/10">
+          <span className="pointer-events-none absolute left-3 top-3 rounded-md bg-white/90 px-2.5 py-1 text-xs font-medium text-slate-900 ring-1 ring-slate-900/10 dark:bg-slate-950/80 dark:text-slate-200 dark:ring-white/10">
             Before · {formatBytes(originalSize)}
           </span>
-          <span className="pointer-events-none absolute right-3 top-3 rounded-md bg-emerald-950/90 px-2.5 py-1 text-xs font-medium text-emerald-300 ring-1 ring-emerald-500/30">
+          <span className="pointer-events-none absolute right-3 top-3 rounded-md bg-emerald-50/95 px-2.5 py-1 text-xs font-medium text-emerald-800 ring-1 ring-emerald-500/30 dark:bg-emerald-950/90 dark:text-emerald-300">
             After · {formatBytes(compressedSize)}
           </span>
 
           {/* Divider Line & Handle */}
           <div
-            className="pointer-events-none absolute inset-y-0 w-0.5 bg-emerald-400 shadow-[0_0_10px_rgba(16,185,129,0.8)]"
+            className="pointer-events-none absolute inset-y-0 w-0.5 bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.8)] dark:bg-emerald-400"
             style={{ left: `${position}%` }}
           >
-            <div className="absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-emerald-400 bg-slate-900 text-emerald-300 shadow-lg">
+            <div className="absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-emerald-500 bg-white text-emerald-600 shadow-lg dark:border-emerald-400 dark:bg-slate-900 dark:text-emerald-300">
               <MoveHorizontal className="h-4 w-4" />
             </div>
           </div>
         </div>
 
         {/* Accessible Range Scrubber */}
-        <div className="flex items-center gap-3 border-t border-slate-800 px-5 py-3 text-xs text-slate-400">
+        <div className="flex items-center gap-3 border-t border-slate-200 px-5 py-3 text-xs text-slate-600 dark:border-slate-800 dark:text-slate-400">
           <span>Original</span>
           <input
             type="range"

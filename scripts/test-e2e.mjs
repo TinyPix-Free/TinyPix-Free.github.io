@@ -596,6 +596,20 @@ async function main() {
     });
     console.log(`Service Worker status: ${swStatus}`);
 
+    // Verify Dark / Light theme toggle works & persists
+    const themeToggle = page.locator('button[aria-label*="Switch to"]');
+    const beforeDark = await page.evaluate(() =>
+      document.documentElement.classList.contains("dark")
+    );
+    await themeToggle.click();
+    const afterDark = await page.evaluate(() =>
+      document.documentElement.classList.contains("dark")
+    );
+    if (beforeDark === afterDark) {
+      throw new Error("Theme toggle did not flip html.dark class");
+    }
+    console.log(`Theme toggle verified: dark=${beforeDark} -> dark=${afterDark}`);
+
     // D. Test AVIF conversion & re-compression on /compress-avif
     await page.goto(`${url}/compress-avif`, { waitUntil: "networkidle" });
     await page.locator('input[type="file"]').first().setInputFiles([

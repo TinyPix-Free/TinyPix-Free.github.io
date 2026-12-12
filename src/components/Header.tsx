@@ -6,18 +6,19 @@ import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import PwaRegister from "./PwaRegister";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
+    <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/85">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Link
           href="/"
           prefetch={false}
-          className="flex items-center gap-2.5 text-base font-bold tracking-tight text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded-lg"
+          className="flex items-center gap-2.5 rounded-lg text-base font-bold tracking-tight text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-white"
         >
           <img
             src="/icons/icon.svg"
@@ -42,8 +43,8 @@ export default function Header() {
                 prefetch={false}
                 className={`rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
                   active
-                    ? "bg-emerald-500/15 text-emerald-300"
-                    : "text-slate-300 hover:bg-slate-800/70 hover:text-white"
+                    ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white"
                 }`}
               >
                 {link.label}
@@ -54,9 +55,10 @@ export default function Header() {
 
         <div className="flex items-center gap-2">
           <PwaRegister />
+          <ThemeToggle />
           <button
             type="button"
-            className="inline-flex items-center justify-center rounded-lg border border-slate-800 p-2 text-slate-300 hover:bg-slate-800 hover:text-white md:hidden"
+            className="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white p-2 text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white md:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
@@ -69,7 +71,7 @@ export default function Header() {
       {open && (
         <nav
           aria-label="Mobile Navigation"
-          className="border-t border-slate-800 bg-slate-950 px-4 py-3 md:hidden"
+          className="border-t border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-950 md:hidden"
         >
           <div className="grid grid-cols-2 gap-1.5">
             {siteConfig.navLinks.map((link) => {
@@ -82,8 +84,8 @@ export default function Header() {
                   onClick={() => setOpen(false)}
                   className={`rounded-lg px-3 py-2 text-sm font-medium ${
                     active
-                      ? "bg-emerald-500/15 text-emerald-300"
-                      : "text-slate-300 hover:bg-slate-900"
+                      ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                      : "text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-900"
                   }`}
                 >
                   {link.label}

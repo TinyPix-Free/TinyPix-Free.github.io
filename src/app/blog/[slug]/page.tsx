@@ -45,21 +45,33 @@ export async function generateMetadata({
 const mdxComponents = {
   h2: (props: ComponentPropsWithoutRef<"h2">) => (
     <h2
-      className="mt-8 mb-3 text-xl font-bold tracking-tight text-white sm:text-2xl"
+      className="mt-8 mb-3 text-xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-2xl"
       {...props}
     />
   ),
   h3: (props: ComponentPropsWithoutRef<"h3">) => (
-    <h3 className="mt-6 mb-2 text-lg font-semibold text-white" {...props} />
+    <h3
+      className="mt-6 mb-2 text-lg font-semibold text-slate-900 dark:text-white"
+      {...props}
+    />
   ),
   p: (props: ComponentPropsWithoutRef<"p">) => (
-    <p className="my-4 text-sm leading-7 text-slate-300 sm:text-base" {...props} />
+    <p
+      className="my-4 text-sm leading-7 text-slate-700 dark:text-slate-300 sm:text-base"
+      {...props}
+    />
   ),
   ul: (props: ComponentPropsWithoutRef<"ul">) => (
-    <ul className="my-4 list-disc space-y-2 pl-6 text-sm text-slate-300 sm:text-base" {...props} />
+    <ul
+      className="my-4 list-disc space-y-2 pl-6 text-sm text-slate-700 dark:text-slate-300 sm:text-base"
+      {...props}
+    />
   ),
   ol: (props: ComponentPropsWithoutRef<"ol">) => (
-    <ol className="my-4 list-decimal space-y-2 pl-6 text-sm text-slate-300 sm:text-base" {...props} />
+    <ol
+      className="my-4 list-decimal space-y-2 pl-6 text-sm text-slate-700 dark:text-slate-300 sm:text-base"
+      {...props}
+    />
   ),
   li: (props: ComponentPropsWithoutRef<"li">) => (
     <li className="leading-relaxed" {...props} />
@@ -68,7 +80,8 @@ const mdxComponents = {
     href.startsWith("/") ? (
       <Link
         href={href}
-        className="font-medium text-emerald-400 underline decoration-emerald-500/40 underline-offset-4 hover:text-emerald-300"
+        prefetch={false}
+        className="font-medium text-emerald-600 underline decoration-emerald-500/40 underline-offset-4 hover:text-emerald-500 dark:text-emerald-400 dark:hover:text-emerald-300"
         {...props}
       />
     ) : (
@@ -76,32 +89,38 @@ const mdxComponents = {
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="font-medium text-emerald-400 underline hover:text-emerald-300"
+        className="font-medium text-emerald-600 underline hover:text-emerald-500 dark:text-emerald-400 dark:hover:text-emerald-300"
         {...props}
       />
     ),
   code: (props: ComponentPropsWithoutRef<"code">) => (
     <code
-      className="rounded bg-slate-800 px-1.5 py-0.5 text-xs font-mono text-emerald-300"
+      className="rounded bg-slate-100 px-1.5 py-0.5 text-xs font-mono text-emerald-700 dark:bg-slate-800 dark:text-emerald-300"
       {...props}
     />
   ),
   table: (props: ComponentPropsWithoutRef<"table">) => (
-    <div className="my-6 overflow-x-auto rounded-xl border border-slate-800">
-      <table className="w-full text-left text-sm text-slate-300" {...props} />
+    <div className="my-6 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+      <table
+        className="w-full text-left text-sm text-slate-700 dark:text-slate-300"
+        {...props}
+      />
     </div>
   ),
   th: (props: ComponentPropsWithoutRef<"th">) => (
     <th
-      className="border-b border-slate-800 bg-slate-900 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-slate-200"
+      className="border-b border-slate-200 bg-slate-100 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-slate-800 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
       {...props}
     />
   ),
   td: (props: ComponentPropsWithoutRef<"td">) => (
-    <td className="border-b border-slate-800/60 px-4 py-2.5" {...props} />
+    <td
+      className="border-b border-slate-200/80 px-4 py-2.5 dark:border-slate-800/60"
+      {...props}
+    />
   ),
   strong: (props: ComponentPropsWithoutRef<"strong">) => (
-    <strong className="font-semibold text-white" {...props} />
+    <strong className="font-semibold text-slate-900 dark:text-white" {...props} />
   ),
 };
 
@@ -146,26 +165,36 @@ export default async function BlogPostPage({
         ]}
       />
 
-      <div className="mb-4 flex items-center gap-2 text-xs text-slate-400">
-        <Link href="/" prefetch={false} className="hover:text-white">
+      <div className="mb-4 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+        <Link
+          href="/"
+          prefetch={false}
+          className="hover:text-slate-900 dark:hover:text-white"
+        >
           Home
         </Link>
         <span>/</span>
-        <Link href="/blog" prefetch={false} className="hover:text-white">
+        <Link
+          href="/blog"
+          prefetch={false}
+          className="hover:text-slate-900 dark:hover:text-white"
+        >
           Blog
         </Link>
       </div>
 
-      <header className="border-b border-slate-800 pb-6">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+      <header className="border-b border-slate-200 pb-6 dark:border-slate-800">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
           <time dateTime={post.date}>{post.date}</time>
           <span>·</span>
           <span>{post.readingTime}</span>
         </div>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
           {post.title}
         </h1>
-        <p className="mt-3 text-base text-slate-300">{post.description}</p>
+        <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
+          {post.description}
+        </p>
       </header>
 
       <div className="mt-6">
@@ -180,10 +209,10 @@ export default async function BlogPostPage({
       </div>
 
       <div className="mt-8 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-6">
-        <h2 className="text-lg font-bold text-white">
+        <h2 className="text-lg font-bold text-slate-900 dark:text-white">
           Try In-Browser Image Compression
         </h2>
-        <p className="mt-1 text-sm text-slate-300">
+        <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">
           Compress PNG, JPEG, WebP, AVIF, GIF, SVG, or convert HEIC directly on
           your device with zero uploads.
         </p>

@@ -37,7 +37,7 @@ export default function PwaRegister() {
         await installPrompt.userChoice;
         setInstallPrompt(null);
       }}
-      className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300 transition hover:bg-emerald-500/20"
+      className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-700 transition hover:bg-emerald-500/20 dark:text-emerald-300"
     >
       <Download className="h-3.5 w-3.5" />
       Install App

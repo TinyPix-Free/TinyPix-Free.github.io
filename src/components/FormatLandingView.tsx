@@ -37,22 +37,28 @@ export default function FormatLandingView({
 
       {/* Above-the-fold Hero + Tool */}
       <div className="mb-6">
-        <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-slate-400">
-          <Link href="/" prefetch={false} className="hover:text-white">
+        <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+          <Link
+            href="/"
+            prefetch={false}
+            className="hover:text-slate-900 dark:hover:text-white"
+          >
             Home
           </Link>
           <span>/</span>
-          <span className="text-slate-200">{config.shortLabel}</span>
-          <span className="ml-auto inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
+          <span className="text-slate-800 dark:text-slate-200">
+            {config.shortLabel}
+          </span>
+          <span className="ml-auto inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
             <Lock className="h-3 w-3" />
             {config.badge} · Local WASM
           </span>
         </div>
 
-        <h1 className="text-2xl font-bold tracking-tight text-white sm:text-4xl">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
           {config.h1}
         </h1>
-        <p className="mt-2 max-w-3xl text-sm text-slate-300 sm:text-base">
+        <p className="mt-2 max-w-3xl text-sm text-slate-600 dark:text-slate-300 sm:text-base">
           {config.subtitle}
         </p>
       </div>
@@ -65,22 +71,22 @@ export default function FormatLandingView({
 
       {/* How-To Section */}
       <section className="mt-14">
-        <h2 className="text-xl font-bold text-white sm:text-2xl">
+        <h2 className="text-xl font-bold text-slate-900 dark:text-white sm:text-2xl">
           {config.howToTitle}
         </h2>
         <div className="mt-5 grid gap-4 md:grid-cols-3">
           {config.howToSteps.map((step, i) => (
             <div
               key={step.title}
-              className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5"
+              className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/60"
             >
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/15 text-xs font-bold text-emerald-400">
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/15 text-xs font-bold text-emerald-600 dark:text-emerald-400">
                 {i + 1}
               </span>
-              <h3 className="mt-3 text-base font-semibold text-white">
+              <h3 className="mt-3 text-base font-semibold text-slate-900 dark:text-white">
                 {step.title}
               </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                 {step.detail}
               </p>
             </div>
@@ -89,17 +95,17 @@ export default function FormatLandingView({
       </section>
 
       {/* Technical Highlights */}
-      <section className="mt-12 rounded-2xl border border-slate-800 bg-slate-900/40 p-6">
-        <h2 className="text-lg font-bold text-white">
+      <section className="mt-12 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/40">
+        <h2 className="text-lg font-bold text-slate-900 dark:text-white">
           Engine Behavior &amp; Safeguards
         </h2>
         <ul className="mt-4 space-y-2.5">
           {config.technicalDetails.map((detail) => (
             <li
               key={detail}
-              className="flex items-start gap-2.5 text-sm text-slate-300"
+              className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-300"
             >
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
               <span>{detail}</span>
             </li>
           ))}
@@ -116,17 +122,17 @@ export default function FormatLandingView({
 
       {/* FAQ Accordion */}
       <section className="mt-12">
-        <h2 className="flex items-center gap-2 text-xl font-bold text-white sm:text-2xl">
-          <HelpCircle className="h-5 w-5 text-sky-400" />
+        <h2 className="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white sm:text-2xl">
+          <HelpCircle className="h-5 w-5 text-sky-600 dark:text-sky-400" />
           Frequently Asked Questions
         </h2>
         <div className="mt-4 space-y-3">
           {config.faqs.map((faq) => (
             <details
               key={faq.question}
-              className="group rounded-xl border border-slate-800 bg-slate-900/60 p-4 open:border-slate-700"
+              className="group rounded-xl border border-slate-200 bg-white p-4 shadow-sm open:border-slate-300 dark:border-slate-800 dark:bg-slate-900/60 dark:open:border-slate-700"
             >
-              <summary className="cursor-pointer list-none font-medium text-slate-100 marker:hidden">
+              <summary className="cursor-pointer list-none font-medium text-slate-900 marker:hidden dark:text-slate-100">
                 <div className="flex items-center justify-between gap-4">
                   <span className="text-sm sm:text-base">{faq.question}</span>
                   <span className="text-slate-400 transition group-open:rotate-45">
@@ -134,7 +140,7 @@ export default function FormatLandingView({
                   </span>
                 </div>
               </summary>
-              <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
+              <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                 {faq.answer}
               </p>
             </details>
@@ -144,7 +150,7 @@ export default function FormatLandingView({
 
       {/* Internal Links to Related Tools */}
       <section className="mt-12">
-        <h2 className="text-lg font-bold text-white">
+        <h2 className="text-lg font-bold text-slate-900 dark:text-white">
           Related Browser Compressors &amp; Converters
         </h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -153,17 +159,17 @@ export default function FormatLandingView({
               key={rel.slug}
               href={rel.path}
               prefetch={false}
-              className="group flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/50 p-4 transition hover:border-emerald-500/40 hover:bg-slate-900"
+              className="group flex items-center justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-emerald-500/40 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900/50 dark:hover:bg-slate-900"
             >
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-emerald-400">
+                <p className="text-xs font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">
                   {rel.badge}
                 </p>
-                <p className="mt-0.5 text-sm font-semibold text-white">
+                <p className="mt-0.5 text-sm font-semibold text-slate-900 dark:text-white">
                   {rel.shortLabel}
                 </p>
               </div>
-              <ArrowRight className="h-4 w-4 text-slate-500 transition group-hover:translate-x-0.5 group-hover:text-emerald-400" />
+              <ArrowRight className="h-4 w-4 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-emerald-500 dark:text-slate-500 dark:group-hover:text-emerald-400" />
             </Link>
           ))}
         </div>
