@@ -1,11 +1,11 @@
 export const siteConfig = {
   brandName: process.env.NEXT_PUBLIC_BRAND_NAME || "Tinypng Free",
-  domain: process.env.NEXT_PUBLIC_DOMAIN || "tinypng-free.github.io",
+  domain: process.env.NEXT_PUBLIC_DOMAIN || "tinypix-free.github.io",
   siteUrl: (
-    process.env.NEXT_PUBLIC_SITE_URL || "https://tinypng-free.github.io"
+    process.env.NEXT_PUBLIC_SITE_URL || "https://tinypix-free.github.io"
   ).replace(/\/$/, ""),
   contactEmail:
-    process.env.NEXT_PUBLIC_CONTACT_EMAIL || "contact@tinypng-free.github.io",
+    process.env.NEXT_PUBLIC_CONTACT_EMAIL || "contact@tinypix-free.github.io",
   tagline: "Free online PNG, JPEG, WebP & AVIF image compressor",
   description:
     "tinypng-free (tinypng free) compresses PNG, JPEG, WebP, AVIF, GIF, SVG, and converts HEIC, TIFF, or BMP images directly in your browser with no file limits or watermarks.",

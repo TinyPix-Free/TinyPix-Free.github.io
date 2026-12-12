@@ -64,8 +64,8 @@ This builds `./out` (`output: 'export'`), adds `.nojekyll` (so `_next/` static a
 2. In **Settings → Pages**, set **Source** to **Deploy from a branch**, select **`gh-pages`** / **`/ (root)`**, and save. *(Note: On GitHub Free plans, the repository must be **Public** for Pages to publish.)*
 3. In **Settings → Secrets and variables → Actions → Variables**, optionally set:
    - `NEXT_PUBLIC_BRAND_NAME` (e.g. `tinypng-free`)
-   - `NEXT_PUBLIC_DOMAIN` (e.g. `tinypng-free.github.io`)
-   - `NEXT_PUBLIC_SITE_URL` (e.g. `https://tinypng-free.github.io`)
+   - `NEXT_PUBLIC_DOMAIN` (e.g. `tinypix-free.github.io`)
+   - `NEXT_PUBLIC_SITE_URL` (e.g. `https://tinypix-free.github.io`)
    - `NEXT_PUBLIC_CONTACT_EMAIL`
    - `NEXT_PUBLIC_ADSENSE_PUB_ID` (e.g. `ca-pub-xxxxxxxxxxxxxxxx`)
    - `NEXT_PUBLIC_ADSENSE_SLOT_BOTTOM`
@@ -105,9 +105,9 @@ This builds `./out` (`output: 'export'`), adds `.nojekyll` (so `_next/` static a
 
 ## Google Search Console & Indexing Setup
 
-1. Open [Google Search Console](https://search.google.com/search-console) and add `https://tinypng-free.github.io` as a URL-prefix property (or your custom domain).
+1. Open [Google Search Console](https://search.google.com/search-console) and add `https://tinypix-free.github.io` as a URL-prefix property (or your custom domain).
 2. Verify ownership using the HTML meta tag option by setting `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` in `.env.local` or GitHub Actions Variables, then re-run `npm run deploy`.
-3. Submit `https://tinypng-free.github.io/sitemap.xml` under **Indexing → Sitemaps** so Google discovers `/`, all 7 format landing pages, and all blog posts immediately.
+3. Submit `https://tinypix-free.github.io/sitemap.xml` under **Indexing → Sitemaps** so Google discovers `/`, all 7 format landing pages, and all blog posts immediately.
 
 ---
 
