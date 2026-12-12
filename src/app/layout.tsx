@@ -115,7 +115,7 @@ export default function RootLayout({
         </Script>
         <Script
           id="google-tag-manager"
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-NWWNR5JT"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-NZ59JLLJ"
           strategy="afterInteractive"
         />
         <ConsentManager />
