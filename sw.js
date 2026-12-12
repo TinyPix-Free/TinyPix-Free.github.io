@@ -1,5 +1,5 @@
-const CACHE_NAME = "tinypng-free-static-v2";
-const WASM_CACHE = "tinypng-free-wasm-v1";
+const CACHE_NAME = "tinypix-free-static-v1";
+const WASM_CACHE = "tinypix-free-wasm-v1";
 
 const APP_SHELL = [
   "/",
