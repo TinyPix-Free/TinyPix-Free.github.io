@@ -4,7 +4,7 @@ import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `Learn how ${siteConfig.brandName} compresses images privately in your browser using single-threaded WebAssembly codecs.`,
+  description: `Learn how ${siteConfig.brandName} compresses and converts PNG, JPEG, WebP, AVIF, GIF, SVG, and HEIC images online.`,
   alternates: { canonical: "/about" },
 };
 
@@ -26,8 +26,8 @@ export default function AboutPage() {
           Open-Source Codecs &amp; Attributions
         </h2>
         <p className="text-sm text-slate-600 dark:text-slate-300">
-          {siteConfig.brandName} relies on trusted open-source WebAssembly and
-          JavaScript libraries, lazy-loaded strictly on demand:
+          {siteConfig.brandName} relies on trusted open-source image compression
+          libraries:
         </p>
         <ul className="list-disc space-y-1.5 pl-5 text-sm text-slate-600 dark:text-slate-400">
           <li>

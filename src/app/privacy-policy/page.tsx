@@ -22,9 +22,9 @@ export default function PrivacyPolicyPage() {
           1. Image Processing
         </h2>
         <p>
-          {siteConfig.brandName} ({siteConfig.domain}) processes images using
-          browser-based WebAssembly codecs. We do not retain user accounts or
-          store compressed outputs.
+          {siteConfig.brandName} ({siteConfig.domain}) processes images directly
+          in your browser. We do not retain user accounts or store compressed
+          outputs.
         </p>
       </section>
 

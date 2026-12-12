@@ -114,7 +114,7 @@ export default function Footer() {
             Free online image compression.
           </p>
           <p>
-            Single-threaded WebAssembly codecs · No accounts · No watermarks
+            Free online image compression · No accounts · No watermarks
           </p>
         </div>
       </div>

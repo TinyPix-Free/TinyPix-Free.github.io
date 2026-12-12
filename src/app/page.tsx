@@ -106,7 +106,7 @@ export default function HomePage() {
             {
               icon: ShieldCheck,
               title: "Instant Browser Processing",
-              body: "Decoding, quantization, and encoding run inside multi-worker WebAssembly right in your browser for near-instant turnaround.",
+              body: "Fast, high-efficiency compression right in your browser for near-instant turnaround.",
             },
             {
               icon: Cpu,
@@ -131,7 +131,7 @@ export default function HomePage() {
             {
               icon: Lock,
               title: "Installable Offline PWA",
-              body: "Codecs lazy-load only when you need them and cache locally via Service Worker for offline desktop or mobile use.",
+              body: "Install directly as an app on desktop or mobile and keep compressing even offline.",
             },
           ].map((feat) => (
             <div
