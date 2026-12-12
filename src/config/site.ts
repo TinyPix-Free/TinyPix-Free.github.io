@@ -11,7 +11,8 @@ export const siteConfig = {
     "tinypng-free (tinypng free) compresses PNG, JPEG, WebP, AVIF, GIF, SVG, and converts HEIC, TIFF, or BMP images directly in your browser with no file limits or watermarks.",
   googleSiteVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "",
   adsense: {
-    publisherId: process.env.NEXT_PUBLIC_ADSENSE_PUB_ID || "",
+    publisherId:
+      process.env.NEXT_PUBLIC_ADSENSE_PUB_ID || "ca-pub-9193773194117466",
     slots: {
       top: process.env.NEXT_PUBLIC_ADSENSE_SLOT_TOP || "",
       bottom: process.env.NEXT_PUBLIC_ADSENSE_SLOT_BOTTOM || "",

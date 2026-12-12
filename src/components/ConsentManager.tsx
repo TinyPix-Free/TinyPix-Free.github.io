@@ -53,9 +53,7 @@ function updateGtagConsent(granted: boolean) {
 }
 
 export default function ConsentManager() {
-  const pubId = siteConfig.adsense.publisherId;
   const cmpId = siteConfig.cmpId;
-  const hasGoogleCmp = Boolean(cmpId || pubId);
 
   const consentValue = useSyncExternalStore(
     subscribeConsent,
@@ -87,16 +85,6 @@ export default function ConsentManager() {
         <Script
           id="google-funding-choices-cmp"
           src={`https://fundingchoicesmessages.google.com/i/${cmpId}?ers=1`}
-          strategy="afterInteractive"
-        />
-      )}
-
-      {hasGoogleCmp && pubId && (
-        <Script
-          id="google-adsense"
-          async
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${pubId}`}
-          crossOrigin="anonymous"
           strategy="afterInteractive"
         />
       )}

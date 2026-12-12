@@ -48,6 +48,9 @@ export const metadata: Metadata = {
   ...(siteConfig.googleSiteVerification
     ? { verification: { google: siteConfig.googleSiteVerification } }
     : {}),
+  other: {
+    "google-adsense-account": siteConfig.adsense.publisherId,
+  },
   openGraph: {
     type: "website",
     siteName: siteConfig.brandName,
@@ -76,6 +79,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={inter.variable} suppressHydrationWarning>
+      <head>
+        <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${siteConfig.adsense.publisherId}`}
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="min-h-screen font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-900 dark:selection:text-emerald-200">
         <Script id="theme-init" strategy="beforeInteractive">
           {`
