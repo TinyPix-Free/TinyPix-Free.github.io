@@ -5,7 +5,7 @@ import { ConsentPreferencesButton } from "./ConsentManager";
 
 export default function Footer() {
   return (
-    <footer className="mt-16 border-t border-slate-200 bg-white dark:border-slate-800/80 dark:bg-slate-950/90">
+    <footer className="mt-16 border-t border-slate-200 bg-slate-100/90 dark:border-slate-800/80 dark:bg-slate-950/90">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>

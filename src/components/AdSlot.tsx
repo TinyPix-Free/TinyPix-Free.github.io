@@ -48,7 +48,7 @@ export default function AdSlot({
   return (
     <aside
       aria-label={label}
-      className={`mx-auto flex flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-100/70 px-3 py-2 dark:border-slate-800/70 dark:bg-slate-900/35 ${heightClass} ${className}`}
+      className={`mx-auto flex flex-col items-center justify-center rounded-xl border border-slate-200 bg-white/80 px-3 py-2 shadow-xs dark:border-slate-800/70 dark:bg-slate-900/35 dark:shadow-none ${heightClass} ${className}`}
     >
       <span className="mb-1 text-[10px] uppercase tracking-wider text-slate-500">
         {label}

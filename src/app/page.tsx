@@ -81,7 +81,7 @@ export default function HomePage() {
       <div className="relative pb-6 pt-2 sm:pb-8 sm:pt-4">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 -top-10 -z-10 mx-auto h-72 max-w-3xl rounded-full bg-gradient-to-tr from-emerald-400/15 via-teal-400/10 to-sky-400/15 blur-3xl dark:from-emerald-500/10 dark:via-teal-500/5 dark:to-sky-500/10"
+          className="pointer-events-none absolute inset-x-0 -top-10 -z-10 mx-auto h-72 max-w-3xl rounded-full bg-gradient-to-tr from-emerald-400/25 via-teal-300/15 to-sky-400/25 blur-3xl dark:from-emerald-500/10 dark:via-teal-500/5 dark:to-sky-500/10"
         />
 
         <div className="mx-auto mb-7 max-w-2xl text-center">
@@ -140,9 +140,11 @@ export default function HomePage() {
           ].map((feat) => (
             <div
               key={feat.title}
-              className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/55"
+              className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm shadow-slate-200/60 dark:border-slate-800 dark:bg-slate-900/55 dark:shadow-none"
             >
-              <feat.icon className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+              <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 ring-1 ring-emerald-600/15 dark:bg-emerald-500/15 dark:text-emerald-400 dark:ring-emerald-500/25">
+                <feat.icon className="h-5 w-5" />
+              </div>
               <h3 className="mt-3 text-base font-semibold text-slate-900 dark:text-white">
                 {feat.title}
               </h3>
