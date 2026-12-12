@@ -42,14 +42,14 @@ export function buildWebAppSchema(params: {
     description: params.description,
     applicationCategory: "MultimediaApplication",
     operatingSystem: "Any (Web Browser)",
-    browserRequirements: "Requires WebAssembly and Web Workers",
+    browserRequirements: "Requires a modern web browser",
     offers: {
       "@type": "Offer",
       price: "0",
       priceCurrency: "USD",
     },
     featureList: [
-      "Client-side WebAssembly image compression",
+      "In-browser image compression",
       "PNG palette quantization and OxiPNG",
       "MozJPEG optimization",
       "WebP and AVIF encoding",
