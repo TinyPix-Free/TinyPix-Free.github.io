@@ -1,7 +1,7 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
@@ -17,68 +17,72 @@ declare global {
 }
 
 const CONSENT_STORAGE_KEY = "crispbyte_consent_v1";
+const CONSENT_EVENT = "crispbyte-consent-change";
+
+function subscribeConsent(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener(CONSENT_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(CONSENT_EVENT, callback);
+  };
+}
+
+function getConsentSnapshot(): string | null {
+  try {
+    return localStorage.getItem(CONSENT_STORAGE_KEY);
+  } catch {
+    return "denied";
+  }
+}
+
+function getConsentServerSnapshot(): string | null {
+  return "pending";
+}
+
+function updateGtagConsent(granted: boolean) {
+  const state = granted ? "granted" : "denied";
+  if (typeof window !== "undefined" && typeof window.gtag === "function") {
+    window.gtag("consent", "update", {
+      ad_storage: state,
+      ad_user_data: state,
+      ad_personalization: state,
+      analytics_storage: state,
+    });
+  }
+}
 
 export default function ConsentManager() {
-  const [showBanner, setShowBanner] = useState(false);
   const pubId = siteConfig.adsense.publisherId;
   const cmpId = siteConfig.cmpId;
   const hasGoogleCmp = Boolean(cmpId || pubId);
 
-  const updateGtagConsent = (granted: boolean) => {
-    const state = granted ? "granted" : "denied";
-    if (typeof window !== "undefined" && typeof window.gtag === "function") {
-      window.gtag("consent", "update", {
-        ad_storage: state,
-        ad_user_data: state,
-        ad_personalization: state,
-        analytics_storage: state,
-      });
-    }
-  };
+  const consentValue = useSyncExternalStore(
+    subscribeConsent,
+    getConsentSnapshot,
+    getConsentServerSnapshot
+  );
 
   useEffect(() => {
-    // Only show lightweight fallback banner if Google Funding Choices CMP isn't active
-    if (cmpId) return;
-    try {
-      const saved = localStorage.getItem(CONSENT_STORAGE_KEY);
-      if (!saved) {
-        setShowBanner(true);
-      } else {
-        updateGtagConsent(saved === "granted");
-      }
-    } catch {
-      // ignore storage access issues
+    if (consentValue === "granted" || consentValue === "denied") {
+      updateGtagConsent(consentValue === "granted");
     }
-  }, [cmpId]);
+  }, [consentValue]);
+
+  const showBanner = !cmpId && consentValue === null;
 
   const handleChoice = (granted: boolean) => {
     try {
       localStorage.setItem(CONSENT_STORAGE_KEY, granted ? "granted" : "denied");
+      window.dispatchEvent(new Event(CONSENT_EVENT));
     } catch {
       // ignore
     }
     updateGtagConsent(granted);
-    setShowBanner(false);
   };
 
   return (
     <>
-      {/* Google Consent Mode v2 default-denied initialization before ad tags */}
-      <Script id="google-consent-default" strategy="beforeInteractive">
-        {`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          window.gtag = gtag;
-          gtag('consent', 'default', {
-            'ad_storage': 'denied',
-            'ad_user_data': 'denied',
-            'ad_personalization': 'denied',
-            'analytics_storage': 'denied',
-            'wait_for_update': 500
-          });
-        `}
-      </Script>
-
       {/* Google-certified CMP (Google Funding Choices) when configured */}
       {cmpId && (
         <Script
@@ -100,7 +104,7 @@ export default function ConsentManager() {
       )}
 
       {/* Fallback Consent Mode v2 Banner when Google Funding Choices CMP ID is unset */}
-      {showBanner && !cmpId && (
+      {showBanner && (
         <div
           role="region"
           aria-label="Cookie and privacy consent"
@@ -155,7 +159,7 @@ export function ConsentPreferencesButton() {
         }
         try {
           localStorage.removeItem(CONSENT_STORAGE_KEY);
-          window.location.reload();
+          window.dispatchEvent(new Event(CONSENT_EVENT));
         } catch {
           // ignore
         }

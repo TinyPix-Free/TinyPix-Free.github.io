@@ -27,17 +27,21 @@ jobs:
           node-version: "22"
           cache: "npm"
 
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
       - name: Install dependencies
         run: npm ci --legacy-peer-deps
 
-      - name: Typecheck
-        run: npm run typecheck
+      - name: Lint and Typecheck
+        run: npm run lint && npm run typecheck
 
       - name: Build static export
         env:
           NEXT_PUBLIC_BRAND_NAME: ${{ vars.NEXT_PUBLIC_BRAND_NAME || 'CrispByte' }}
-          NEXT_PUBLIC_DOMAIN: ${{ vars.NEXT_PUBLIC_DOMAIN || 'crispbyte.com' }}
-          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://crispbyte.com' }}
+          NEXT_PUBLIC_DOMAIN: ${{ vars.NEXT_PUBLIC_DOMAIN || 'tinypng-pro.github.io' }}
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || steps.pages.outputs.base_url || 'https://tinypng-pro.github.io' }}
           NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.NEXT_PUBLIC_CONTACT_EMAIL || 'hello@crispbyte.com' }}
           NEXT_PUBLIC_ADSENSE_PUB_ID: ${{ vars.NEXT_PUBLIC_ADSENSE_PUB_ID || '' }}
           NEXT_PUBLIC_ADSENSE_SLOT_BOTTOM: ${{ vars.NEXT_PUBLIC_ADSENSE_SLOT_BOTTOM || '' }}
