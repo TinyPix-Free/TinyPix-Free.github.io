@@ -341,7 +341,7 @@ export default function CompressorTool({
   }, [items]);
 
   const shareText = useMemo(() => {
-    return `I just compressed ${summary.doneCount} image${summary.doneCount === 1 ? "" : "s"} in my browser with ${siteConfig.brandName} — saving ${formatBytes(summary.savedBytes)} (${summary.pct}) with zero uploads! ${siteConfig.siteUrl}`;
+    return `I just compressed ${summary.doneCount} image${summary.doneCount === 1 ? "" : "s"} with ${siteConfig.brandName} — saving ${formatBytes(summary.savedBytes)} (${summary.pct})! ${siteConfig.siteUrl}`;
   }, [summary.doneCount, summary.savedBytes, summary.pct]);
 
   const handleCopyShare = async () => {
@@ -427,8 +427,8 @@ export default function CompressorTool({
             {isDragging ? "Release to compress locally" : acceptedHint}
           </h2>
           <p className="mt-1.5 max-w-xl text-sm text-slate-600 dark:text-slate-400">
-            100% browser WebAssembly · No file count or size limits · No
-            uploads, signup, or watermarks
+            High-efficiency compression · No file count or size limits · No
+            signup or watermarks
           </p>
 
           {/* Primary Action Buttons */}

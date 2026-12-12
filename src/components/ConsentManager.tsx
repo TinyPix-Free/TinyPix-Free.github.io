@@ -111,8 +111,8 @@ export default function ConsentManager() {
             <div className="flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-300">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
               <p>
-                Your images never leave your device. We use essential storage
-                and optional ad-consent cookies via Google Consent Mode v2.{" "}
+                We use essential browser storage for offline support and
+                optional ad-consent cookies via Google Consent Mode v2.{" "}
                 <a
                   href="/privacy-policy"
                   className="text-emerald-600 underline hover:text-emerald-500 dark:text-emerald-400 dark:hover:text-emerald-300"

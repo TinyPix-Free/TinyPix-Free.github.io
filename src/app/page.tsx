@@ -38,7 +38,7 @@ export default function HomePage() {
       <div className="mb-6 text-center sm:text-left">
         <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300">
           <Lock className="h-3.5 w-3.5" />
-          100% Client-Side WebAssembly · Zero Uploads
+          Fast WebAssembly Compression · Offline PWA
         </div>
         <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-5xl">
           Shrink Images Instantly Inside Your Browser
@@ -61,8 +61,8 @@ export default function HomePage() {
           {[
             {
               icon: ShieldCheck,
-              title: "Never Leaves Your Device",
-              body: "All decoding, quantization, and encoding happens in single-threaded WebAssembly Web Workers. No files ever touch a server.",
+              title: "Instant Browser Processing",
+              body: "Decoding, quantization, and encoding run directly inside multi-worker WebAssembly right in your browser for near-instant turnaround.",
             },
             {
               icon: Cpu,

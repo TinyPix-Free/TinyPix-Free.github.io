@@ -3,7 +3,7 @@ import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: `Privacy policy for ${siteConfig.brandName}. Images are compressed strictly in-browser via WebAssembly and are never uploaded.`,
+  description: `Privacy policy for ${siteConfig.brandName}.`,
   alternates: { canonical: "/privacy-policy" },
 };
 
@@ -19,13 +19,12 @@ export default function PrivacyPolicyPage() {
 
       <section className="space-y-2">
         <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
-          1. Zero Image Uploads
+          1. Image Processing
         </h2>
         <p>
-          {siteConfig.brandName} ({siteConfig.domain}) processes all images
-          exclusively inside your browser using WebAssembly and Web Workers. Your
-          files, pixel data, filenames, and EXIF metadata are never transmitted
-          to, stored on, or inspected by our servers.
+          {siteConfig.brandName} ({siteConfig.domain}) processes images using
+          browser-based WebAssembly codecs. We do not retain user accounts or
+          store compressed outputs.
         </p>
       </section>
 

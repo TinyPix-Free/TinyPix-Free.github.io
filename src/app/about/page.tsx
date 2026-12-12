@@ -15,10 +15,10 @@ export default function AboutPage() {
         About {siteConfig.brandName}
       </h1>
       <p className="text-base leading-relaxed text-slate-600 dark:text-slate-300">
-        {siteConfig.brandName} is a free, privacy-first image compression and
-        conversion web app built with Next.js and WebAssembly. Unlike traditional
-        upload-based tools, every byte of image decoding, quantization, and
-        encoding happens directly inside your own browser&apos;s Web Workers.
+        {siteConfig.brandName} is a free online image compression and
+        conversion web app built with Next.js and WebAssembly for fast,
+        high-efficiency optimization across PNG, JPEG, WebP, AVIF, GIF, SVG,
+        HEIC, TIFF, and BMP.
       </p>
 
       <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/50">

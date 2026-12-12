@@ -69,9 +69,9 @@ export const formatPages: Record<string, FormatPageConfig> = {
           "Animated PNGs are detected by their acTL chunk. Every frame is quantized and re-encoded with original frame delays intact, or skipped safely if the source cannot be reduced further.",
       },
       {
-        question: "Are my PNG files uploaded to a server?",
+        question: "Is there any limit on PNG file count or file size?",
         answer:
-          "Never. All WebAssembly codecs run inside Web Workers on your own device. Even offline, the app keeps compressing.",
+          "No artificial limits are imposed by the app. You can compress single images or drop entire folders in batches.",
       },
       {
         question: "Why would a PNG show 0% saved?",
@@ -314,7 +314,7 @@ export const formatPages: Record<string, FormatPageConfig> = {
       "Encode and compress AVIF images in your browser with libavif WebAssembly. Achieve smaller files than JPEG and WebP with high visual fidelity.",
     h1: "Compress & Convert Images to AVIF",
     subtitle:
-      "Next-generation AV1-based image compression running locally in single-threaded WebAssembly — no uploads or API queues.",
+      "Next-generation AV1-based image compression powered by WebAssembly for ultra-compact web assets.",
     badge: "AVIF",
     acceptedHint: "Drop AVIF, PNG, JPEG, or WebP files here",
     defaultOutputFormat: "avif",
@@ -367,8 +367,8 @@ export const formatPages: Record<string, FormatPageConfig> = {
     shortLabel: "HEIC to JPG",
     title: "Free HEIC to JPG Converter — Private In-Browser Conversion",
     description:
-      "Convert iPhone HEIC, TIFF, and BMP photos to compressed JPG, PNG, or WebP locally in your browser using libheif WebAssembly. Never uploads your photos.",
-    h1: "Convert HEIC, TIFF & BMP to JPG Privately",
+      "Convert iPhone HEIC, TIFF, and BMP photos to compressed JPG, PNG, or WebP online with automatic EXIF orientation handling.",
+    h1: "Convert HEIC, TIFF & BMP to JPG",
     subtitle:
       "Decode Apple HEIC/HEIF, multi-IFD TIFF, and BMP files inside your browser with WebAssembly and export lean MozJPEG, PNG, or WebP images.",
     badge: "HEIC / TIFF / BMP",
@@ -396,13 +396,13 @@ export const formatPages: Record<string, FormatPageConfig> = {
     technicalDetails: [
       "Uses `libheif-js` WebAssembly for HEIC/HEIF decoding and `UTIF` for TIFF decoding.",
       "Automatically applies EXIF orientation so iPhone portrait photos stay upright.",
-      "Exports directly through MozJPEG, OxiPNG, or WebP in one pass with zero server storage.",
+      "Exports directly through MozJPEG, OxiPNG, or WebP in one pass.",
     ],
     faqs: [
       {
-        question: "Are my iPhone HEIC photos uploaded anywhere to convert?",
+        question: "Can I batch-convert multiple HEIC photos at once?",
         answer:
-          "No. Decoding HEIC via libheif and re-encoding to JPG happens entirely inside your browser's memory.",
+          "Yes. Drop as many HEIC files or folders as you need and download them individually or as a single ZIP archive.",
       },
       {
         question: "Can I convert HEIC to WebP or PNG instead of JPG?",

@@ -6,9 +6,9 @@ export const siteConfig = {
   ).replace(/\/$/, ""),
   contactEmail:
     process.env.NEXT_PUBLIC_CONTACT_EMAIL || "contact@tinypng-free.github.io",
-  tagline: "Private, zero-upload WebAssembly image compression",
+  tagline: "Fast, free online image compression",
   description:
-    "Compress PNG, JPEG, WebP, AVIF, GIF, SVG, and convert HEIC, TIFF, or BMP images directly in your browser using WebAssembly. No file limits, no uploads, no watermarks.",
+    "Compress PNG, JPEG, WebP, AVIF, GIF, SVG, and convert HEIC, TIFF, or BMP images online. No file limits, no signup, no watermarks.",
   adsense: {
     publisherId: process.env.NEXT_PUBLIC_ADSENSE_PUB_ID || "",
     slots: {

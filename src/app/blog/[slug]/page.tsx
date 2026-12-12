@@ -213,8 +213,8 @@ export default async function BlogPostPage({
           Try In-Browser Image Compression
         </h2>
         <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">
-          Compress PNG, JPEG, WebP, AVIF, GIF, SVG, or convert HEIC directly on
-          your device with zero uploads.
+          Compress PNG, JPEG, WebP, AVIF, GIF, SVG, or convert HEIC directly in
+          your browser.
         </p>
         <Link
           href="/"

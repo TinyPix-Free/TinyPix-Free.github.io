@@ -24,12 +24,12 @@ export default function Footer() {
               <span>{siteConfig.brandName}</span>
             </Link>
             <p className="mt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-              Free client-side image compression powered by WebAssembly and Web
-              Workers. Your files never leave your browser.
+              Free online image compression and format conversion powered by
+              WebAssembly directly in your browser.
             </p>
             <p className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
               <Shield className="h-3.5 w-3.5" />
-              Zero server uploads · Offline PWA
+              Fast Browser Compression · Offline PWA
             </p>
           </div>
 
@@ -111,7 +111,7 @@ export default function Footer() {
         <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-slate-200 pt-6 text-xs text-slate-500 dark:border-slate-800/80 sm:flex-row sm:items-center">
           <p>
             © {new Date().getFullYear()} {siteConfig.brandName} ({siteConfig.domain}).
-            All processing runs locally on your device.
+            Free online image compression.
           </p>
           <p>
             Single-threaded WebAssembly codecs · No accounts · No watermarks

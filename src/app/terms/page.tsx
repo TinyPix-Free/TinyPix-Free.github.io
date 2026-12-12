@@ -30,14 +30,12 @@ export default function TermsPage() {
 
       <section className="space-y-2">
         <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
-          2. Local Processing &amp; Backups
+          2. Backups &amp; Output Quality
         </h2>
         <p>
-          Because compression occurs entirely inside your browser memory, no
-          copies of your files are kept by {siteConfig.brandName}. Always retain
-          backups of original assets before replacing files on your device,
-          especially when applying lossy compression, resizing, or metadata
-          stripping.
+          Always retain backups of original assets before replacing files on
+          your device, especially when applying lossy compression, resizing, or
+          metadata stripping.
         </p>
       </section>
 
