@@ -6,9 +6,10 @@ export const siteConfig = {
   ).replace(/\/$/, ""),
   contactEmail:
     process.env.NEXT_PUBLIC_CONTACT_EMAIL || "contact@tinypng-free.github.io",
-  tagline: "Fast, free online image compression",
+  tagline: "Free online PNG, JPEG, WebP & AVIF image compressor",
   description:
-    "Compress PNG, JPEG, WebP, AVIF, GIF, SVG, and convert HEIC, TIFF, or BMP images online. No file limits, no signup, no watermarks.",
+    "tinypng-free (tinypng free) compresses PNG, JPEG, WebP, AVIF, GIF, SVG, and converts HEIC, TIFF, or BMP images directly in your browser with no file limits or watermarks.",
+  googleSiteVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "",
   adsense: {
     publisherId: process.env.NEXT_PUBLIC_ADSENSE_PUB_ID || "",
     slots: {

@@ -26,13 +26,28 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: `${siteConfig.brandName} — Free Private Online Image Compressor (WebAssembly)`,
+    default: `${siteConfig.brandName} — TinyPNG Free Online Image Compressor (No Limits)`,
     template: `%s | ${siteConfig.brandName}`,
   },
   description: siteConfig.description,
+  keywords: [
+    "tinypng free",
+    "tinypng-free",
+    "free png compressor",
+    "compress png online free",
+    "compress jpeg free",
+    "webp converter",
+    "avif compressor",
+    "heic to jpg",
+    "svg optimizer",
+    "bulk image compressor",
+  ],
   alternates: {
     canonical: "/",
   },
+  ...(siteConfig.googleSiteVerification
+    ? { verification: { google: siteConfig.googleSiteVerification } }
+    : {}),
   openGraph: {
     type: "website",
     siteName: siteConfig.brandName,

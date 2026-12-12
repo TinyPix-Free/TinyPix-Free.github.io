@@ -103,6 +103,14 @@ This builds `./out` (`output: 'export'`), adds `.nojekyll` (so `_next/` static a
 
 ---
 
+## Google Search Console & Indexing Setup
+
+1. Open [Google Search Console](https://search.google.com/search-console) and add `https://tinypng-free.github.io` as a URL-prefix property (or your custom domain).
+2. Verify ownership using the HTML meta tag option by setting `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` in `.env.local` or GitHub Actions Variables, then re-run `npm run deploy`.
+3. Submit `https://tinypng-free.github.io/sitemap.xml` under **Indexing → Sitemaps** so Google discovers `/`, all 7 format landing pages, and all blog posts immediately.
+
+---
+
 ## Third-Party Licenses
 
 See [THIRD_PARTY_LICENSES.md](./THIRD_PARTY_LICENSES.md). Note that `gifsicle-wasm` (`GPL-2.0-only`) and `libheif-js` (`LGPL-3.0`) carry copyleft licenses.

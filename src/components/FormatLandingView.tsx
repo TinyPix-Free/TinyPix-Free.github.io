@@ -4,6 +4,7 @@ import AdSlot from "@/components/AdSlot";
 import CompressorTool from "@/components/CompressorTool";
 import JsonLd, {
   buildBreadcrumbSchema,
+  buildFaqSchema,
   buildWebAppSchema,
 } from "@/components/JsonLd";
 import { formatPages, type FormatPageConfig } from "@/config/formats";
@@ -32,6 +33,7 @@ export default function FormatLandingView({
             { name: "Home", url: siteConfig.siteUrl },
             { name: config.shortLabel, url: pageUrl },
           ]),
+          buildFaqSchema(config.faqs),
         ]}
       />
 

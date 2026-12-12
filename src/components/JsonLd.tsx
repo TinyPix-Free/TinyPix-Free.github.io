@@ -11,6 +11,24 @@ export default function JsonLd({ data }: JsonLdProps) {
   );
 }
 
+export function buildWebSiteSchema(params: {
+  name: string;
+  alternateNames?: string[];
+  url: string;
+  description: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: params.name,
+    ...(params.alternateNames && params.alternateNames.length > 0
+      ? { alternateName: params.alternateNames }
+      : {}),
+    url: params.url,
+    description: params.description,
+  };
+}
+
 export function buildWebAppSchema(params: {
   name: string;
   url: string;
@@ -54,6 +72,23 @@ export function buildBreadcrumbSchema(
       position: idx + 1,
       name: item.name,
       item: item.url,
+    })),
+  };
+}
+
+export function buildFaqSchema(
+  faqs: Array<{ question: string; answer: string }>
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
     })),
   };
 }

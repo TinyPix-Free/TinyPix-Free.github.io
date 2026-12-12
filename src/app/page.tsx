@@ -1,9 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
   Cpu,
   FileCheck2,
   HardDriveDownload,
+  HelpCircle,
   Lock,
   ShieldCheck,
   Zap,
@@ -12,11 +14,45 @@ import AdSlot from "@/components/AdSlot";
 import CompressorTool from "@/components/CompressorTool";
 import JsonLd, {
   buildBreadcrumbSchema,
+  buildFaqSchema,
   buildWebAppSchema,
+  buildWebSiteSchema,
 } from "@/components/JsonLd";
 import { formatPagesList } from "@/config/formats";
 import { siteConfig } from "@/config/site";
 import { getAllBlogPosts } from "@/lib/blog";
+
+export const metadata: Metadata = {
+  title: "tinypng-free — Free Online PNG, JPEG, WebP & AVIF Image Compressor",
+  description:
+    "Looking for a tinypng free alternative with no batch or size limits? Compress PNG, JPEG, WebP, AVIF, GIF, SVG, and convert HEIC to JPG in your browser.",
+  alternates: {
+    canonical: "/",
+  },
+};
+
+const homeFaqs = [
+  {
+    question: "Is tinypng-free really free with no file limits?",
+    answer:
+      "Yes. tinypng-free has no file count cap, no 5 MB size restriction, no signup, and no watermarks. You can drop single images or entire project folders.",
+  },
+  {
+    question: "What image formats does tinypng-free support?",
+    answer:
+      "It compresses PNG, APNG, JPG/JPEG, WebP (static and animated), AVIF, animated GIF, and SVG vectors, and converts HEIC, TIFF, and BMP into JPEG, PNG, or WebP.",
+  },
+  {
+    question: "Does PNG compression keep transparent backgrounds?",
+    answer:
+      "Yes. Perceptual RGBA palette quantization paired with OxiPNG preserves full alpha transparency while cutting file sizes substantially.",
+  },
+  {
+    question: "Can I use tinypng-free offline?",
+    answer:
+      "Yes. Once installed as a Progressive Web App (PWA) or cached after first visit, codecs work offline directly in your browser.",
+  },
+];
 
 export default function HomePage() {
   const posts = getAllBlogPosts().slice(0, 3);
@@ -25,12 +61,19 @@ export default function HomePage() {
     <>
       <JsonLd
         data={[
-          buildWebAppSchema({
+          buildWebSiteSchema({
             name: siteConfig.brandName,
+            alternateNames: ["tinypng free", "TinyPNG Free"],
+            url: siteConfig.siteUrl,
+            description: siteConfig.description,
+          }),
+          buildWebAppSchema({
+            name: `${siteConfig.brandName} — TinyPNG Free Alternative`,
             url: siteConfig.siteUrl,
             description: siteConfig.description,
           }),
           buildBreadcrumbSchema([{ name: "Home", url: siteConfig.siteUrl }]),
+          buildFaqSchema(homeFaqs),
         ]}
       />
 
@@ -38,15 +81,16 @@ export default function HomePage() {
       <div className="mb-6 text-center sm:text-left">
         <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300">
           <Lock className="h-3.5 w-3.5" />
-          Fast WebAssembly Compression · Offline PWA
+          tinypng-free · Unlimited Batch Compression · Offline PWA
         </div>
         <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-5xl">
-          Shrink Images Instantly Inside Your Browser
+          Free Online Image Compressor — Shrink PNG, JPEG, WebP &amp; AVIF
         </h1>
         <p className="mt-2.5 max-w-2xl text-sm text-slate-600 dark:text-slate-300 sm:text-base">
-          Compress PNG, JPEG, WebP, AVIF, GIF, and SVG—or convert HEIC, TIFF,
-          and BMP—using lazy-loaded WebAssembly codecs in Web Workers. No limits,
-          no signups, works offline.
+          An unlimited <strong>tinypng free</strong> alternative powered by
+          WebAssembly. Compress PNG, JPEG, WebP, AVIF, GIF, and SVG—or convert
+          HEIC, TIFF, and BMP—directly in your browser with no file limits,
+          signups, or watermarks.
         </p>
       </div>
 
@@ -55,14 +99,14 @@ export default function HomePage() {
       {/* Architecture Highlights */}
       <section className="mt-14">
         <h2 className="text-xl font-bold text-slate-900 dark:text-white sm:text-2xl">
-          Built for Speed, Privacy, and Visual Fidelity
+          Why Use tinypng-free for Image Compression
         </h2>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
             {
               icon: ShieldCheck,
               title: "Instant Browser Processing",
-              body: "Decoding, quantization, and encoding run directly inside multi-worker WebAssembly right in your browser for near-instant turnaround.",
+              body: "Decoding, quantization, and encoding run inside multi-worker WebAssembly right in your browser for near-instant turnaround.",
             },
             {
               icon: Cpu,
@@ -76,8 +120,8 @@ export default function HomePage() {
             },
             {
               icon: Zap,
-              title: "Non-Blocking Worker Queue",
-              body: "Drop entire folders with no app-imposed file limits. Per-file memory isolation ensures one huge image never crashes the rest of your batch.",
+              title: "No Batch or File Size Caps",
+              body: "Drop entire folders with no artificial file count or megabyte limits. Per-file memory isolation keeps large queues running smoothly.",
             },
             {
               icon: HardDriveDownload,
@@ -145,6 +189,34 @@ export default function HomePage() {
           format="leaderboard"
         />
       </div>
+
+      {/* Home FAQ Section */}
+      <section className="mt-12">
+        <h2 className="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white sm:text-2xl">
+          <HelpCircle className="h-5 w-5 text-sky-600 dark:text-sky-400" />
+          Frequently Asked Questions
+        </h2>
+        <div className="mt-4 space-y-3">
+          {homeFaqs.map((faq) => (
+            <details
+              key={faq.question}
+              className="group rounded-xl border border-slate-200 bg-white p-4 shadow-sm open:border-slate-300 dark:border-slate-800 dark:bg-slate-900/60 dark:open:border-slate-700"
+            >
+              <summary className="cursor-pointer list-none font-medium text-slate-900 marker:hidden dark:text-slate-100">
+                <div className="flex items-center justify-between gap-4">
+                  <span className="text-sm sm:text-base">{faq.question}</span>
+                  <span className="text-slate-400 transition group-open:rotate-45">
+                    +
+                  </span>
+                </div>
+              </summary>
+              <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                {faq.answer}
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
 
       {/* Latest Engineering Guides */}
       <section className="mt-12">
