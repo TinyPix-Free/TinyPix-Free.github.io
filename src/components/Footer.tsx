@@ -115,8 +115,8 @@ export default function Footer() {
 
         <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-slate-200 pt-6 text-xs text-slate-500 dark:border-slate-800/80 sm:flex-row sm:items-center">
           <p>
-            © {new Date().getFullYear()} {siteConfig.brandName} ({siteConfig.domain}).
-            Free online image compression.
+            © {new Date().getFullYear()} Tinypng-free. Free online image
+            compression.
           </p>
           <p>
             Free online image compression · No accounts · No watermarks
