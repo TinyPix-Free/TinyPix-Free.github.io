@@ -143,7 +143,7 @@ export const formatPages: Record<string, FormatPageConfig> = {
     shortLabel: "Compress WebP",
     title: "Free Online WebP Compressor & Converter — Client-Side WASM",
     description:
-      "Compress WebP images or convert PNG/JPEG to WebP directly in your browser using libwebp WebAssembly. Supports alpha transparency with zero uploads.",
+      "Compress WebP images or convert PNG/JPEG to WebP directly in your browser using libwebp WebAssembly. Supports alpha transparency and batch export.",
     h1: "Compress & Convert Images to WebP",
     subtitle:
       "Native libwebp WebAssembly encoding for lean, fast-loading web graphics with full alpha transparency support.",
@@ -199,7 +199,7 @@ export const formatPages: Record<string, FormatPageConfig> = {
     shortLabel: "Compress GIF",
     title: "Free Online Animated GIF Compressor — Gifsicle WebAssembly",
     description:
-      "Optimize and compress animated GIFs in your browser with Gifsicle WebAssembly. Keeps every frame, timing delay, and loop count intact with zero server uploads.",
+      "Optimize and compress animated GIFs in your browser with Gifsicle WebAssembly. Keeps every frame, timing delay, and loop count intact.",
     h1: "Compress Animated GIFs Without Losing Motion",
     subtitle:
       "Powered by Gifsicle compiled to WebAssembly (`-O3` optimization + tunable lossy LZW compression) while preserving animation loops.",
