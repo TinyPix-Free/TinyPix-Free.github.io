@@ -48,10 +48,20 @@ npx serve out
 
 ---
 
-## GitHub Actions Deployment (GitHub Pages)
+## Deployment to GitHub Pages (`gh-pages`)
+
+### Local One-Command Deploy
+
+```bash
+npm run deploy
+```
+
+This builds `./out` (`output: 'export'`), adds `.nojekyll` (so `_next/` static assets are served), and publishes `./out` to the `gh-pages` branch via [scripts/deploy-gh-pages.mjs](./scripts/deploy-gh-pages.mjs).
+
+### Automatic GitHub Actions Deploy
 
 1. Push this repository to GitHub (`main` branch).
-2. In **Settings → Pages**, set **Source** to **GitHub Actions**.
+2. In **Settings → Pages**, set **Source** to **Deploy from a branch**, select **`gh-pages`** / **`/ (root)`**, and save. *(Note: On GitHub Free plans, the repository must be **Public** for Pages to publish.)*
 3. In **Settings → Secrets and variables → Actions → Variables**, optionally set:
    - `NEXT_PUBLIC_BRAND_NAME` (e.g. `CrispByte`)
    - `NEXT_PUBLIC_DOMAIN` (e.g. `tinypng-free.github.io`)
@@ -61,7 +71,7 @@ npx serve out
    - `NEXT_PUBLIC_ADSENSE_SLOT_BOTTOM`
    - `NEXT_PUBLIC_GOOGLE_CMP_ID` (Funding Choices publisher ID)
    - `CUSTOM_DOMAIN` (e.g. `crispbyte.com`) — automatically creates `out/CNAME`.
-4. Every push to `main` builds `./out` and deploys automatically via [.github/workflows/deploy.yml](.github/workflows/deploy.yml).
+4. Every push to `main` builds `./out` and pushes to `gh-pages` automatically via [.github/workflows/deploy.yml](.github/workflows/deploy.yml).
 
 ---
 
