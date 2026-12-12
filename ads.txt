@@ -1,0 +1,3 @@
+# Replace pub-0000000000000000 with your Google AdSense publisher ID (ca-pub-... without the ca- prefix)
+# Or set NEXT_PUBLIC_ADSENSE_PUB_ID in your build environment and run scripts/sync-ads-txt.mjs
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

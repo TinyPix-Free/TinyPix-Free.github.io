@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,80617,a=>{"use strict";a.s(["initEmscriptenModule",0,function(a,b,c={}){let d;return b&&(d=(a,c)=>{let d=new WebAssembly.Instance(b,a);return c(d),d.exports}),a({noInitialRun:!0,instantiateWasm:d,...c})}])}]);
