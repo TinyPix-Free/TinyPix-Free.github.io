@@ -326,9 +326,9 @@ export const formatPages: Record<string, FormatPageConfig> = {
           "Add AVIF files to re-optimize or PNG/JPEG/WebP photos to convert into ultra-compact AVIF.",
       },
       {
-        title: "Encode locally via libavif WASM",
+        title: "Encode locally via libavif",
         detail:
-          "Single-threaded AVIF WebAssembly runs in your worker pool without locking the browser UI.",
+          "High-efficiency AVIF compression runs inside your browser without locking the UI.",
       },
       {
         title: "Compare & export",
@@ -340,7 +340,7 @@ export const formatPages: Record<string, FormatPageConfig> = {
     technicalDetails: [
       "Typically 20–50% smaller than MozJPEG at comparable perceptual quality.",
       "Supports alpha transparency and wide dynamic detail preservation.",
-      "Uses balanced encoder speed settings so large batches finish promptly in single-threaded WASM.",
+      "Uses balanced encoder speed settings so large batches finish promptly.",
     ],
     faqs: [
       {

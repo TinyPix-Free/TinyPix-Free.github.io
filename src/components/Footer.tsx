@@ -119,7 +119,7 @@ export default function Footer() {
             compression.
           </p>
           <p>
-            Free online image compression · No accounts · No watermarks
+            No file limits · No accounts · No watermarks
           </p>
         </div>
       </div>

@@ -33,7 +33,7 @@ Naively rounding colors to 256 buckets causes harsh banding across gradients and
 
 ## Finishing With OxiPNG
 
-Once the RGBA image has been reduced to 256 or fewer unique RGBA tuples, **OxiPNG** takes over inside a single-threaded WebAssembly worker:
+Once the RGBA image has been reduced to 256 or fewer unique RGBA tuples, **OxiPNG** takes over right inside your browser:
 
 - Converts the image to the compact indexed representation (`PLTE` + `tRNS`).
 - Removes unused metadata chunks while preserving sRGB color appearance.
