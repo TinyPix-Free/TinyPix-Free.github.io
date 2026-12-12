@@ -1,5 +1,5 @@
-:HL["/_next/static/chunks/2jh22az-l3l1l.css","style"]
+:HL["/_next/static/chunks/3jkoragse_rw6.css","style"]
 :HL["/icons/icon.svg","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
-0:{"b":"mDrA5R6EB8nptFhlTfmh3","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"mA7G6jtfNgJPI5XoYysDg","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
