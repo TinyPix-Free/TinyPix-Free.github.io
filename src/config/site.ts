@@ -9,7 +9,9 @@ export const siteConfig = {
   tagline: "Free online PNG, JPEG, WebP & AVIF image compressor",
   description:
     "TinyPix Free (tinypix-free) compresses PNG, JPEG, WebP, AVIF, GIF, SVG, and converts HEIC, TIFF, or BMP images directly in your browser with no file limits or watermarks.",
-  googleSiteVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "",
+  googleSiteVerification:
+    process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
+    "ub2xfW9R64KER46T8abX7Nrw8Fz4HG1QTERup4Rv0uA",
   adsense: {
     publisherId:
       process.env.NEXT_PUBLIC_ADSENSE_PUB_ID || "ca-pub-9193773194117466",

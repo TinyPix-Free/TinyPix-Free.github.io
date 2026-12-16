@@ -11,6 +11,29 @@ export default function JsonLd({ data }: JsonLdProps) {
   );
 }
 
+export function buildOrganizationSchema(params: {
+  name: string;
+  url: string;
+  logo: string;
+  description: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${params.url.replace(/\/$/, "")}/#organization`,
+    name: params.name,
+    url: params.url,
+    logo: params.logo,
+    description: params.description,
+    founder: {
+      "@type": "Person",
+      name: "Khushwinder",
+      url: "https://khushwinder-dev.github.io/",
+    },
+    sameAs: ["https://khushwinder-dev.github.io/"],
+  };
+}
+
 export function buildWebSiteSchema(params: {
   name: string;
   alternateNames?: string[];

@@ -28,6 +28,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  openGraph: {
+    url: "/",
+  },
 };
 
 const homeFaqs = [

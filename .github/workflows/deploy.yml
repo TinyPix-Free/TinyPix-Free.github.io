@@ -40,6 +40,7 @@ jobs:
           NEXT_PUBLIC_ADSENSE_PUB_ID: ${{ vars.NEXT_PUBLIC_ADSENSE_PUB_ID || 'ca-pub-9193773194117466' }}
           NEXT_PUBLIC_ADSENSE_SLOT_BOTTOM: ${{ vars.NEXT_PUBLIC_ADSENSE_SLOT_BOTTOM || '' }}
           NEXT_PUBLIC_GOOGLE_CMP_ID: ${{ vars.NEXT_PUBLIC_GOOGLE_CMP_ID || '' }}
+          NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || 'ub2xfW9R64KER46T8abX7Nrw8Fz4HG1QTERup4Rv0uA' }}
         run: npm run build
 
       - name: Deploy ./out to gh-pages branch

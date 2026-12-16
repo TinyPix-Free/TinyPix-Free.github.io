@@ -5,6 +5,7 @@ import "./globals.css";
 import ConsentManager from "@/components/ConsentManager";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import JsonLd, { buildOrganizationSchema } from "@/components/JsonLd";
 import { siteConfig } from "@/config/site";
 
 const inter = Inter({
@@ -43,12 +44,20 @@ export const metadata: Metadata = {
     "svg optimizer",
     "bulk image compressor",
   ],
-  alternates: {
-    canonical: "/",
-  },
   ...(siteConfig.googleSiteVerification
     ? { verification: { google: siteConfig.googleSiteVerification } }
     : {}),
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   other: {
     "google-adsense-account": siteConfig.adsense.publisherId,
   },
@@ -57,7 +66,6 @@ export const metadata: Metadata = {
     siteName: siteConfig.brandName,
     title: `${siteConfig.brandName} — Free Online Image Compressor`,
     description: siteConfig.description,
-    url: siteConfig.siteUrl,
   },
   twitter: {
     card: "summary_large_image",
@@ -119,6 +127,14 @@ export default function RootLayout({
           strategy="afterInteractive"
         />
         <ConsentManager />
+        <JsonLd
+          data={buildOrganizationSchema({
+            name: siteConfig.brandName,
+            url: siteConfig.siteUrl,
+            logo: `${siteConfig.siteUrl}/icons/icon-192.png`,
+            description: siteConfig.description,
+          })}
+        />
         <Header />
         <main className="mx-auto max-w-6xl px-4 pt-6 sm:px-6 sm:pt-8">
           {children}

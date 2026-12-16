@@ -13,7 +13,8 @@
     "start": "npx serve out",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test:e2e": "node scripts/test-e2e.mjs"
+    "test:e2e": "node scripts/test-e2e.mjs",
+    "gsc:sync": "node scripts/gsc-sync.mjs"
   },
   "dependencies": {
     "@jsquash/avif": "^2.1.1",
@@ -46,6 +47,7 @@
     "eslint": "^9.26.0",
     "eslint-config-next": "^16.5.1",
     "gh-pages": "^6.3.0",
+    "googleapis": "^191.0.0",
     "playwright-core": "^1.66.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.8.3"
