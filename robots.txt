@@ -1,4 +1,11 @@
 User-Agent: *
 Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /login/
+Disallow: /auth/
+Disallow: /private/
 
+Host: https://tinypix-free.github.io
 Sitemap: https://tinypix-free.github.io/sitemap.xml
