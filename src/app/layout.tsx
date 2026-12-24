@@ -123,7 +123,7 @@ export default function RootLayout({
         </Script>
         <Script
           id="google-tag-manager"
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-NZ59JLLJ"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-NXSDX37N"
           strategy="afterInteractive"
         />
         <ConsentManager />
