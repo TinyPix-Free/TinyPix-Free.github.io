@@ -122,6 +122,53 @@ export default function ContactPage() {
           </p>
         </div>
       </div>
+
+      <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/60">
+        <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+          Support Scope &amp; Frequently Asked Questions
+        </h2>
+        <div className="space-y-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+          <div>
+            <h3 className="font-semibold text-slate-900 dark:text-white">
+              How quickly do you respond to bug reports and format requests?
+            </h3>
+            <p className="mt-1">
+              Most support emails and GitHub Issues are reviewed within 2 to 3
+              business days. Reproducible bug reports that specify browser
+              version, operating system, and image format help us ship fixes
+              faster.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-semibold text-slate-900 dark:text-white">
+              Can I request help with large batches or specific camera formats?
+            </h3>
+            <p className="mt-1">
+              Yes. Whether you are optimizing storefront catalogs, converting
+              Apple HEIC albums to JPEG, or tuning SVG icon exports, send us
+              details about your target output format and quality goals and we
+              will recommend settings or prioritize codec improvements.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-semibold text-slate-900 dark:text-white">
+              Where should I direct privacy, copyright, or advertising notices?
+            </h3>
+            <p className="mt-1">
+              Please select &ldquo;Privacy or Legal Inquiry&rdquo; in the form
+              above or write directly to{" "}
+              <a
+                href={`mailto:${siteConfig.contactEmail}`}
+                className="font-medium text-emerald-600 underline dark:text-emerald-400"
+              >
+                {siteConfig.contactEmail}
+              </a>{" "}
+              with the relevant page URL so we can handle compliance requests
+              promptly.
+            </p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
