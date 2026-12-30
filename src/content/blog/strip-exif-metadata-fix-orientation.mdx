@@ -5,27 +5,43 @@ date: "2026-12-05"
 tags: ["EXIF", "Privacy", "JPEG", "HEIC"]
 ---
 
-Every photo captured on a modern smartphone carries an **EXIF** block containing camera sensor details, shutter speed, timestamps, and often **exact GPS latitude and longitude**. Stripping EXIF metadata protects user privacy and removes kilobytes of overhead—but doing it carelessly breaks portrait photos.
+Every photo captured on a modern smartphone or mirrorless camera carries an embedded **EXIF** (`Exchangeable Image File Format`) header alongside XMP and IPTC blocks. Those metadata segments frequently contain camera sensor settings, lens models, capture timestamps, software tags, thumbnail previews, and **exact GPS latitude and longitude coordinates**.
 
-## The Hidden Orientation Trap
+Stripping metadata before publishing images protects privacy and removes kilobytes of overhead—sometimes 20 KB to 60 KB per photo due to embedded EXIF preview thumbnails. However, stripping metadata carelessly introduces one of the web's most frustrating bugs: **sideways portrait photos**.
 
-Cameras rarely rotate raw sensor pixels in hardware when you hold a phone vertically. Instead, they write the sensor buffer in landscape order and store a number from `1` to `8` in the EXIF `Orientation` tag:
+## The Hidden EXIF Orientation Trap
 
-- `1`: Normal (0°)
-- `3`: Rotated 180°
-- `6`: Rotated 90° clockwise (standard portrait orientation on most phones)
-- `8`: Rotated 270° clockwise
-- `2, 4, 5, 7`: Mirrored / transposed variants
+Digital cameras rarely rotate raw sensor buffers in hardware when you turn your phone vertically to snap a portrait. Doing an in-memory 90-degree matrix transpose on a 12-megapixel or 48-megapixel sensor frame takes extra battery and memory at capture time.
 
-If a compressor strips the `APP1` EXIF segment without transforming the pixels first, browsers assume Orientation `1`—and your vertical portrait flips onto its side.
+Instead, the camera writes pixels in its native landscape sensor order and stores an integer from **`1` to `8`** inside EXIF tag `0x0112` (`Orientation`):
 
-## Baking Orientation Into Pixels Before Encoding
+| EXIF Tag Value | Visual Transform Required | Common Source |
+|---|---|---|
+| `1` | Normal (0°, no transform) | Landscape photo |
+| `2` | Mirror horizontal | Front-facing selfie export |
+| `3` | Rotate 180° | Upside-down phone capture |
+| `4` | Mirror vertical | Scanner / flipped export |
+| `5` | Transpose (mirror + 270° CW) | Rare camera orientation |
+| `6` | Rotate 90° clockwise | Standard vertical iPhone/Android portrait |
+| `7` | Transverse (mirror + 90° CW) | Rare camera orientation |
+| `8` | Rotate 270° clockwise (90° CCW) | Portrait held rotated right |
 
-To strip metadata safely in the browser:
+If a naive compression script strips the `APP1` EXIF segment without transforming the underlying pixel grid first, browsers default to Orientation `1`—and every vertical portrait flips onto its side.
 
-1. **Parse orientation early**: Read the EXIF orientation tag (`1–8`) before handing pixels to any encoder.
-2. **Preserve color appearance**: Decode through the browser's color-managed pipeline (`colorSpaceConversion: 'default'`) so wide-gamut Display P3 photos map cleanly to sRGB before ICC profiles are removed.
-3. **Transform the pixel grid**: Rotate or flip the RGBA buffer into canonical top-left orientation.
-4. **Encode clean bytes**: Write fresh MozJPEG, WebP, or AVIF streams with zero EXIF, XMP, or IPTC segments.
+## Color Profiles (`ICC`) Matter Too
 
-Whether you are shrinking camera JPEGs on [Compress JPEG](/compress-jpeg) or converting iPhone photos with [HEIC to JPG](/heic-to-jpg), baking orientation first guarantees upright, privacy-clean results every time.
+Modern smartphones (especially iPhones capturing in **Display P3**) also embed an ICC color profile alongside EXIF tags. If an optimizer deletes the ICC profile without converting wide-gamut pixel values into standard **sRGB**, reds and greens look noticeably washed out or desaturated on web pages.
+
+## Baking Orientation & Color Before Encoding Clean Bytes
+
+To strip metadata safely without visual regressions, TinyPix Free follows a four-step pipeline:
+
+1. **Parse orientation early**: Read the EXIF orientation tag (`1–8`) from JPEG, PNG, HEIC, or TIFF headers before handing pixels to any encoder.
+2. **Convert color space cleanly**: Decode through a color-managed pipeline (`sRGB`) so Display P3 photos keep rich, accurate saturation after ICC tags are removed.
+3. **Bake rotation into pixels**: Transform the decoded RGBA pixel buffer into canonical top-left (`Orientation = 1`) coordinates—swapping width and height for tags `5–8`.
+4. **Encode metadata-free streams**: Output fresh MozJPEG, WebP, AVIF, or PNG bytes containing zero GPS coordinates, camera serials, or bloated embedded thumbnails.
+
+## Quick Verification Checklist
+
+- When converting iPhone photos with [HEIC to JPG](/heic-to-jpg), verify that portrait shots show swapped dimensions (e.g. `3024×4032` rather than `4032×3024`).
+- For DSLR or smartphone galleries, use [Compress JPEG](/compress-jpeg) to combine automatic orientation baking, metadata removal, and progressive MozJPEG encoding in a single pass.

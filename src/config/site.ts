@@ -31,7 +31,8 @@ export const siteConfig = {
     { href: "/compress-svg", label: "SVG", external: false },
     { href: "/heic-to-jpg", label: "HEIC to JPG", external: false },
     { href: "/blog", label: "Blog", external: false },
-    { href: "https://khushwinder-dev.github.io/", label: "Contact", external: true },
+    { href: "/about", label: "About", external: false },
+    { href: "/contact", label: "Contact", external: false },
   ],
   legalLinks: [
     { href: "/about", label: "About" },

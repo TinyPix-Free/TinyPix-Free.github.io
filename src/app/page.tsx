@@ -191,6 +191,87 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Format Comparison Guide */}
+      <section className="mt-14 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/50">
+        <h2 className="text-xl font-bold text-slate-900 dark:text-white sm:text-2xl">
+          Choosing the Right Image Format for Your Project
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+          Every format excels at a different workload. Use the comparison below
+          to pick the smallest output format that preserves the visual detail
+          your page needs, or keep{" "}
+          <strong className="font-semibold text-slate-900 dark:text-white">
+            Output: Auto
+          </strong>{" "}
+          to optimize files in their original format.
+        </p>
+
+        <div className="mt-5 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+          <table className="w-full text-left text-sm text-slate-700 dark:text-slate-300">
+            <thead>
+              <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-700 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-200">
+                <th className="px-4 py-3">Format</th>
+                <th className="px-4 py-3">Compression Engine</th>
+                <th className="px-4 py-3">Alpha</th>
+                <th className="px-4 py-3">Animation</th>
+                <th className="px-4 py-3">Best Used For</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200/80 dark:divide-slate-800/70">
+              <tr>
+                <td className="px-4 py-2.5 font-semibold text-slate-900 dark:text-white">PNG / APNG</td>
+                <td className="px-4 py-2.5">ImageQuant + OxiPNG</td>
+                <td className="px-4 py-2.5">Yes (8-bit)</td>
+                <td className="px-4 py-2.5">APNG</td>
+                <td className="px-4 py-2.5">UI screenshots, sharp text, logos with transparency</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-2.5 font-semibold text-slate-900 dark:text-white">JPEG</td>
+                <td className="px-4 py-2.5">MozJPEG (Progressive)</td>
+                <td className="px-4 py-2.5">No</td>
+                <td className="px-4 py-2.5">No</td>
+                <td className="px-4 py-2.5">Camera photos, newsletters, universal CMS uploads</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-2.5 font-semibold text-slate-900 dark:text-white">WebP</td>
+                <td className="px-4 py-2.5">libwebp</td>
+                <td className="px-4 py-2.5">Yes</td>
+                <td className="px-4 py-2.5">Yes</td>
+                <td className="px-4 py-2.5">Modern web images, transparent illustrations, LCP assets</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-2.5 font-semibold text-slate-900 dark:text-white">AVIF</td>
+                <td className="px-4 py-2.5">libavif (AV1)</td>
+                <td className="px-4 py-2.5">Yes</td>
+                <td className="px-4 py-2.5">Static</td>
+                <td className="px-4 py-2.5">Smallest hero photography and product galleries</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-2.5 font-semibold text-slate-900 dark:text-white">GIF</td>
+                <td className="px-4 py-2.5">Gifsicle (-O3 + lossy)</td>
+                <td className="px-4 py-2.5">1-bit</td>
+                <td className="px-4 py-2.5">Yes</td>
+                <td className="px-4 py-2.5">Looping UI demos, emails, docs</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-2.5 font-semibold text-slate-900 dark:text-white">SVG</td>
+                <td className="px-4 py-2.5">SVGO AST optimizer</td>
+                <td className="px-4 py-2.5">Vector</td>
+                <td className="px-4 py-2.5">CSS / SMIL</td>
+                <td className="px-4 py-2.5">Crisp icons, logos, responsive diagrams</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-2.5 font-semibold text-slate-900 dark:text-white">HEIC / TIFF / BMP</td>
+                <td className="px-4 py-2.5">libheif / UTIF decode</td>
+                <td className="px-4 py-2.5">Depends on export</td>
+                <td className="px-4 py-2.5">No</td>
+                <td className="px-4 py-2.5">Converting iPhone photos or scans to JPG, PNG, or WebP</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       {/* Home FAQ Section */}
       <section className="mt-12">
         <h2 className="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white sm:text-2xl">

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `Image Compression Blog | ${siteConfig.brandName}`,
     description:
-      "Deep dives into browser WebAssembly image codecs and web performance.",
+      "Deep dives into modern image formats, compression techniques, and web performance.",
     url: `${siteConfig.siteUrl}/blog`,
   },
 };
@@ -33,7 +33,7 @@ export default function BlogIndexPage() {
           Compression Engineering Blog
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-300 sm:text-base">
-          Practical guides on WebAssembly codecs, color management, metadata
+          Practical guides on modern image formats, color management, metadata
           privacy, and Core Web Vitals optimization.
         </p>
       </div>

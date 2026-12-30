@@ -5,37 +5,52 @@ date: "2026-12-03"
 tags: ["AVIF", "WebP", "MozJPEG", "Performance"]
 ---
 
-Choosing an image format for a modern website comes down to three variables: **byte budget**, **visual artifacts**, and **encoding latency**. Here is how MozJPEG, WebP, and AVIF compare when running client-side in WebAssembly.
+Choosing an image format for a modern website comes down to three practical trade-offs: **byte budget**, **visual fidelity at low bitrates**, and **encoding latency**. While JPEG dominated the web for three decades, modern sites now choose between **MozJPEG**, **WebP**, and **AVIF**—often serving multiple formats via `<picture>` elements.
 
 ## MozJPEG: Reliable Baseline Compatibility
 
-MozJPEG improves on standard libjpeg without changing the JPEG bitstream specification, so every browser, email client, and native app can decode the output:
+MozJPEG improves dramatically on legacy `libjpeg` encoders without altering the JPEG bitstream specification. That means every browser, email client, PDF generator, and legacy CMS can decode a MozJPEG file identically:
 
-- **Trellis quantization** drops high-frequency DCT coefficients that cost bits without improving perceived sharpness.
-- **Progressive scans** let browsers paint a full-frame preview before the download finishes.
-- **Best for**: Photography in newsletters, CMS uploads requiring universal legacy compatibility, and fast batch exports on [Compress JPEG](/compress-jpeg).
+- **Trellis quantization** evaluates rate-distortion trade-offs on DCT coefficients, dropping high-frequency noise that costs kilobytes without improving perceived sharpness.
+- **Progressive scan ordering** allows browsers to render a crisp full-frame preview immediately on slow mobile connections while finer detail streams in.
+- **Optimal Huffman coding** builds custom symbol tables per image rather than using generic static tables.
+- **Best for**: Photography in HTML newsletters, third-party CMS uploads requiring universal compatibility, and fast batch exports on [Compress JPEG](/compress-jpeg).
 
-## WebP: The All-Rounder With Alpha
+## WebP: The Fast All-Rounder With Alpha Support
 
-WebP supports both lossy VP8 coding and lossless VP8L coding, plus an 8-bit alpha channel in lossy mode:
+Developed by Google for web delivery, WebP combines lossy VP8 coding and lossless VP8L coding inside a single RIFF container—alongside full 8-bit alpha transparency:
 
-- Typically **25–35% smaller** than equivalent-quality JPEG.
-- Replaces heavy 32-bit transparent PNGs with lossy RGB + alpha at a fraction of the file size.
-- Encodes rapidly in WebAssembly with optional WASM SIMD acceleration on [Compress WebP](/compress-webp).
+- Typically **25–35% smaller** than an equivalent-quality JPEG.
+- Replaces bloated 32-bit transparent PNG illustrations with lossy RGB + compressed alpha at **60–80% smaller** file sizes.
+- Supports both static images and multi-frame animations, making it an easy drop-in replacement for oversized GIFs.
+- Encodes rapidly right inside the browser on [Compress WebP](/compress-webp).
 
-## AVIF: Maximum Byte Savings
+## AVIF: Maximum Byte Savings for Modern Browsers
 
-Built on AV1 intra-frame coding, AVIF uses larger transform blocks, directional intra prediction, and film-grain synthesis:
+Built on the royalty-free AV1 video codec's intra-frame compression, AVIF introduces variable block partitions (up to 128×128), directional intra prediction, and superior chroma-from-luma modeling:
 
-- Typically **20–50% smaller** than MozJPEG and **15–25% smaller** than WebP on photographs.
-- Handles smooth skies and skin tones with minimal blocking at low bitrates.
-- Browser AVIF encoding takes noticeably more CPU per image than WebP, making it ideal for hero banners, product photography, and CDN origins via [Compress AVIF](/compress-avif).
+- Typically **20–50% smaller** than MozJPEG and **15–25% smaller** than WebP on photographic scenes.
+- Handles smooth skies, studio gradients, and skin tones cleanly with far less blocking at low bitrates.
+- Supports 8-bit alpha transparency and wide dynamic range color.
+- Encoding takes slightly more CPU time per image than WebP due to deeper partition search, making it ideal for hero banners, product photography, and CDN origins via [Compress AVIF](/compress-avif).
 
-## Quick Decision Matrix
+## Side-by-Side Comparison Matrix
 
-| Use Case | Recommended Format | Why |
-|---|---|---|
-| Hero photos & product galleries | **AVIF** (with WebP fallback) | Lowest bytes per perceptual quality unit |
-| Transparent UI illustrations | **WebP** or **Quantized PNG** | Smooth alpha without 32-bit bloat |
-| Email attachments & legacy CMS | **MozJPEG** | Universal client support |
-| Crisp icons & logos | **Minified SVG** | Resolution-independent via [Compress SVG](/compress-svg) |
+| Feature | MozJPEG | WebP | AVIF |
+|---|---|---|---|
+| Typical photographic savings vs. baseline JPG | 15% – 35% | 30% – 45% | 45% – 65% |
+| Alpha transparency | No | Yes (8-bit) | Yes (8-bit+) |
+| Animation support | No | Yes | Yes (AVIS) |
+| Browser support | 100% universal | All modern browsers | Chrome, Safari, Firefox, Edge |
+| Email client support | Universal | Partial | Limited |
+| Encoding speed | Very fast | Fast | Moderate |
+
+## Recommended `<picture>` Strategy for Production Sites
+
+For maximum performance without sacrificing fallback compatibility, pair **AVIF** first, **WebP** second, and **MozJPEG** (or quantized PNG) as the `<img>` fallback:
+
+1. Convert high-impact hero images to AVIF on [Compress AVIF](/compress-avif).
+2. Generate WebP variants on [Compress WebP](/compress-webp) for fast encoding and broad tool support.
+3. Keep a crisp [MozJPEG](/compress-jpeg) or [Minified SVG](/compress-svg) fallback for legacy embed targets.
+
+By matching each asset class to its strongest codec, you eliminate unnecessary payload weight while maintaining sharp visual quality across every viewport.

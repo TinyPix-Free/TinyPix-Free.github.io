@@ -52,7 +52,7 @@ export default function FormatLandingView({
           </span>
           <span className="ml-auto inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
             <Lock className="h-3 w-3" />
-            {config.badge} · Local WASM
+            {config.badge} · In-Browser
           </span>
         </div>
 
@@ -95,8 +95,48 @@ export default function FormatLandingView({
         </div>
       </section>
 
+      {/* Deep-Dive Editorial Guide & Recommended Presets */}
+      <section className="mt-12 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/50">
+        <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+          {config.deepDive.heading}
+        </h2>
+        <div className="mt-3 space-y-3 text-sm leading-7 text-slate-600 dark:text-slate-300">
+          {config.deepDive.paragraphs.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+        </div>
+
+        <h3 className="mt-6 text-sm font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+          Recommended Settings by Use Case
+        </h3>
+        <div className="mt-3 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+          <table className="w-full text-left text-sm text-slate-700 dark:text-slate-300">
+            <thead>
+              <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-700 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-200">
+                <th className="px-4 py-2.5">Use Case</th>
+                <th className="px-4 py-2.5">Suggested Setting</th>
+                <th className="px-4 py-2.5">Why It Works</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200/80 dark:divide-slate-800/70">
+              {config.deepDive.recommendedSettings.map((row) => (
+                <tr key={row.useCase}>
+                  <td className="px-4 py-2.5 font-medium text-slate-900 dark:text-white">
+                    {row.useCase}
+                  </td>
+                  <td className="px-4 py-2.5 text-emerald-700 dark:text-emerald-400">
+                    {row.setting}
+                  </td>
+                  <td className="px-4 py-2.5">{row.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       {/* Technical Highlights */}
-      <section className="mt-12 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/40">
+      <section className="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/40">
         <h2 className="text-lg font-bold text-slate-900 dark:text-white">
           Engine Behavior &amp; Safeguards
         </h2>

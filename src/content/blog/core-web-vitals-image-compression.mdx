@@ -1,28 +1,41 @@
 ---
 title: "Core Web Vitals & Image Compression: Improving LCP Without Visual Loss"
-description: "How proper image sizing, responsive formats, and client-side pre-compression boost Largest Contentful Paint (LCP) and prevent Cumulative Layout Shift (CLS)."
+description: "How proper image sizing, responsive formats, and pre-compression boost Largest Contentful Paint (LCP) and prevent Cumulative Layout Shift (CLS)."
 date: "2026-12-09"
 tags: ["Core Web Vitals", "LCP", "SEO", "Web Performance"]
 ---
 
-On content and e-commerce pages, the **Largest Contentful Paint (LCP)** element is almost always a hero photograph, product thumbnail, or above-the-fold illustration. Uncompressed assets stall LCP and burn mobile bandwidth.
+On blogs, landing pages, and e-commerce storefronts, the **Largest Contentful Paint (LCP)** element is almost always a hero photograph, featured product card, or above-the-fold illustration. Serving heavy, unoptimized images stalls initial paint, inflates mobile data usage, and directly hurts Google Search Core Web Vitals scores.
 
-## Three Levers That Actually Move LCP
+## The Four Levers That Actually Improve Image Performance
 
-### 1. Right-Size Pixel Dimensions
+### 1. Right-Size Pixel Dimensions First
+Uploading a `4000×3000` (12 MP) camera photo into an `800×600` article container forces visitors to download **25× more pixels** than their screen can render. Even at aggressive compression quality, oversized dimensions waste bandwidth and slow down browser decoding.
 
-Serving a `4000×3000` camera export inside an `800px` container wastes 25× more pixels than the screen can display. Using the optional **Max Width / Max Height** resize step during compression downsamples pixels cleanly with a Lanczos3 filter before encoding.
+Using the optional **Max Width / Max Height** resize control inside TinyPix Free downsamples images cleanly with high-quality Lanczos3 filtering before encoding, ensuring files match real layout breakpoints.
 
-### 2. Modern Codec Compression
-
-- Convert heavy hero PNGs into [WebP](/compress-webp) or [AVIF](/compress-avif).
-- Keep crisp transparent UI screenshots small with quantized [PNG](/compress-png).
-- Minify inline icons and logos with [SVG optimization](/compress-svg) so they render instantaneously with zero extra network round-trips.
+### 2. Choose Next-Gen Formats (AVIF & WebP)
+Switching heavy raster assets to modern codecs routinely cuts payload size in half:
+- Convert hero banners and photography to [AVIF](/compress-avif) or [WebP](/compress-webp).
+- Quantize transparent UI screenshots and diagrams with [Compress PNG](/compress-png).
+- Keep vector logos, badges, and UI icons crisp at any zoom level using [Compress SVG](/compress-svg).
+- Keep universal fallback compatibility for newsletters and legacy embeds with [Compress JPEG](/compress-jpeg).
 
 ### 3. Eliminate Cumulative Layout Shift (CLS)
+Compression makes bytes arrive faster, but layout stability depends on reserving space before pixels decode:
+- Always include explicit `width` and `height` attributes on `<img>` tags (or CSS `aspect-ratio`).
+- Never inject dynamic banners above existing content without reserving a fixed container height.
 
-Always pair compressed images with explicit `width` and `height` attributes (or CSS `aspect-ratio`) so the browser reserves exact vertical space before pixels decode.
+### 4. Prioritize the LCP Resource
+Avoid putting `loading="lazy"` on your above-the-fold hero image—browsers delay fetching lazy images until layout completes. Instead, mark your LCP hero image with `fetchpriority="high"` and `decoding="async"` so it paints immediately alongside critical CSS.
 
-## Ship Lighter Assets From the Start
+## Quick Pre-Publish Image Audit Checklist
 
-Optimizing assets locally before committing them to your repository or uploading to a CMS keeps build pipelines fast and guarantees your visitors never pay a bandwidth tax.
+| Check | Target | Tool |
+|---|---|---|
+| Hero photo size | Under `120 KB` in AVIF/WebP | [Compress AVIF](/compress-avif) / [WebP](/compress-webp) |
+| Transparent UI graphic | Indexed RGBA PNG or WebP | [Compress PNG](/compress-png) |
+| Vector icons & logos | Minified inline SVG (`viewBox` kept) | [Compress SVG](/compress-svg) |
+| Camera EXIF/GPS | Orientation baked, metadata stripped | [Compress JPEG](/compress-jpeg) |
+
+Optimizing assets before committing them to your repository or uploading them to your CMS keeps build pipelines lean and gives every visitor fast, crisp visual rendering.

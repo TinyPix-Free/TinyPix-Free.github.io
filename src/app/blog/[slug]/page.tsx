@@ -138,6 +138,9 @@ export default async function BlogPostPage({
   });
 
   const url = `${siteConfig.siteUrl}/blog/${post.slug}`;
+  const relatedPosts = getAllBlogPosts()
+    .filter((p) => p.slug !== post.slug)
+    .slice(0, 3);
 
   return (
     <article className="mx-auto max-w-3xl">
@@ -154,11 +157,21 @@ export default async function BlogPostPage({
             headline: post.title,
             description: post.description,
             datePublished: post.date,
+            dateModified: post.date,
             url,
+            author: {
+              "@type": "Organization",
+              name: `${siteConfig.brandName} Editorial Team`,
+              url: `${siteConfig.siteUrl}/about`,
+            },
             publisher: {
               "@type": "Organization",
               name: siteConfig.brandName,
               url: siteConfig.siteUrl,
+              logo: {
+                "@type": "ImageObject",
+                url: `${siteConfig.siteUrl}/icons/icon-192.png`,
+              },
             },
           },
         ]}
@@ -184,6 +197,8 @@ export default async function BlogPostPage({
 
       <header className="border-b border-slate-200 pb-6 dark:border-slate-800">
         <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+          <span>By {siteConfig.brandName} Editorial Team</span>
+          <span>·</span>
           <time dateTime={post.date}>{post.date}</time>
           <span>·</span>
           <span>{post.readingTime}</span>
@@ -211,11 +226,34 @@ export default async function BlogPostPage({
         <Link
           href="/"
           prefetch={false}
-          className="mt-4 inline-flex items-center rounded-xl bg-emerald-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-emerald-400"
+          className="mt-4 inline-flex items-center rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-500 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400"
         >
           Open Compressor →
         </Link>
       </div>
+
+      <section className="mt-12 border-t border-slate-200 pt-8 dark:border-slate-800">
+        <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+          Related Compression Guides
+        </h2>
+        <div className="mt-4 grid gap-4 sm:grid-cols-3">
+          {relatedPosts.map((rel) => (
+            <Link
+              key={rel.slug}
+              href={`/blog/${rel.slug}`}
+              prefetch={false}
+              className="group rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-emerald-500/40 dark:border-slate-800 dark:bg-slate-900/50"
+            >
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                {rel.readingTime}
+              </p>
+              <h3 className="mt-1 text-sm font-semibold text-slate-900 group-hover:text-emerald-600 dark:text-white dark:group-hover:text-emerald-300">
+                {rel.title}
+              </h3>
+            </Link>
+          ))}
+        </div>
+      </section>
     </article>
   );
 }
